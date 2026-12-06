@@ -10,7 +10,7 @@ Kirby CMS (headless)  ──KQL API──>  Eleventy (SSG)  ──deploy──> 
      (Kirby Panel)
 ```
 
-- **Kirby CMS** — flat-file headless CMS, runs on PHP 8.2+
+- **Kirby CMS** — flat-file headless CMS, runs on PHP 8.3–8.6 (v6 core, KQL v6 plugin)
 - **Eleventy** — static site generator, fetches content at build time via KQL API
 - **Netlify** — hosting and CDN
 
@@ -18,7 +18,7 @@ Kirby CMS (headless)  ──KQL API──>  Eleventy (SSG)  ──deploy──> 
 
 ### Prerequisites
 - Node.js 22 (`nvm use`)
-- PHP 8.2+
+- PHP 8.3+ (Kirby 6; 8.2 is no longer supported)
 
 ### Start Kirby (CMS backend)
 ```bash
@@ -53,8 +53,8 @@ All images are managed in Kirby via the Panel:
 ```
 content.emintoyland.com              emintoyland.com
      ↓                                       ↓
-┌─ MyHost NZ (Kirby/PHP) ──┐    ┌── Netlify (static) ─────┐
-│  Panel at /dev            │    │  Generated HTML/JS/CSS  │
+┌─ MyHost NZ (Kirby/PHP 8.3+) ┐    ┌── Netlify (static) ──────┐
+│  Panel at /panel            │    │  Generated HTML/JS/CSS   │
 │  Media uploads            │    │  AVIF/WebP images /img/ │
 │  Content as flat files    │    │  Global CDN             │
 │  Daily backups (14 days)  │    │                        │
@@ -76,9 +76,9 @@ content.emintoyland.com              emintoyland.com
 ### Migration Checklist
 
 1. **Sign up for MyHost NZ** — Small plan ($8.95/mo) is sufficient
-2. **Verify PHP 8.2+** support in cPanel (required for Kirby 5)
+2. **Verify PHP 8.3+** support in cPanel and set it for the domain (required for Kirby 6; 8.2 unsupported)
 3. **Upload Kirby code** to MyHost via FTP/SFTP:
-   - `kirby/` — the CMS engine
+   - `kirby/` — the CMS engine (core + vendor, Kirby 6.0.1)
    - `kirby/site/` — templates, plugins, config, blueprints, assets
    - Exclude `kirby/content/` (starts empty on fresh install; Panel creates it)
 4. **Point DNS** — `content.emintoyland.com` → MyHost
@@ -88,7 +88,8 @@ content.emintoyland.com              emintoyland.com
    - Upload site images via Panel
 6. **Update Netlify env vars**:
    - `KIRBY_API_URL` → `https://content.emintoyland.com`
-   - `KIRBY_API_TOKEN` → (set in Kirby config, currently disabled)
+   - `KIRBY_USER` → **Emma's email address** (Kirby 6 login/Basic auth accepts only email, not usernames)
+   - `KIRBY_PASS` → her password (or a dedicated build account's credentials)
 7. **Update Kirby config** (`kirby/site/config/config.php`):
    - Set `baseUrl: https://content.emintoyland.com`
    - Enable KQL auth (`kql.auth: true`)
@@ -123,7 +124,20 @@ kirby/site/blueprints/  # Panel blueprints
 kirby/assets/           # Panel CSS, JS
 ```
 
-#### Kirby version updates (e.g. 5.5.2 → 5.5.3)
+#### Kirby version updates (e.g. 6.0.1 → 6.1.x)
+
+Do this locally first (download, replace `kirby/kirby/`, test), then upload to the server:
+
+- Core updates: download the release (GitHub release ZIP; if none exists, the
+  version tag source archive), `rsync -av --delete` over `kirby/kirby/`, then
+  rebuild `vendor/` with `composer.phar install --no-dev` (no composer
+  installed locally). Verify locally before uploading.
+- The KQL plugin currently tracks the official `getkirby/kql` `v6` branch
+  (4.0.0) because no Kirby-6-compatible tagged release exists yet. When one is
+  tagged, switch to it.
+- All installs must stay on **Kirby 6**: v6 writes content YAML slightly
+  differently than v5, so never sync content from this site back to a
+  Kirby 5 install (and vice versa).
 
 Do this locally first (download, replace `kirby/kirby/`, test), then upload to the server:
 
@@ -149,9 +163,10 @@ Download a full copy of the server's `kirby/` directory via FTP as a safety net 
 
 ### Licenses
 
-- **Kirby**: 1 license needed for `content.emintoyland.com` (the CMS domain)
+- **Kirby**: 1 license needed for `content.emintoyland.com` (the CMS domain). Kirby 6 is a free upgrade with a valid Basic/Enterprise license.
 - **`emintoyland.com`**: Static HTML on Netlify — no Kirby license required
-- **Panel access**: `https://content.emintoyland.com/dev`
+- **Panel access**: `https://content.emintoyland.com/panel`
+- **Panel browsers**: Kirby 6's Panel needs Chrome/Edge 124+, Firefox 125+, Safari 17.5+ (desktop or iOS) — any browser from ~mid-2024 onwards
 
 ### Build Trigger
 
