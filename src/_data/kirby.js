@@ -222,7 +222,7 @@ export default async function () {
       },
     }),
     query({
-      query: "page(\"work\").children",
+      query: "page(\"work\").children.sortBy(\"publishedDate\", \"desc\")",
       select: {
         title: true, slug: true, uri: true, uuid: true,
         workType: true, workLink: true, workLinkLabel: true,
@@ -235,7 +235,7 @@ export default async function () {
       },
     }),
     query({
-      query: "page(\"blog\").children",
+      query: "page(\"blog\").children.sortBy(\"publishedDate\", \"desc\")",
       select: {
         title: true, slug: true, uri: true, uuid: true,
         excerpt: true, featuredImage: true,
