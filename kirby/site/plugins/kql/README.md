@@ -88,6 +88,8 @@ Given a POST request to: `/api/query`
 
 ## Installation
 
+KQL 4 requires Kirby 6. For Kirby 5, please use [KQL 3.1](https://github.com/getkirby/kql/releases/tag/3.1.0), which requires Kirby 5.6.4 or newer.
+
 ### Manual
 
 [Download](https://github.com/getkirby/kql/releases) and copy this repository to `/site/plugins/kql` of your Kirby installation.
@@ -270,37 +272,28 @@ console.log(await response.json());
 ```js
 {
   code: 200,
-  result: {
-    data: [
-      {
-        title: "Photography",
-        url: "/photography"
-      },
-      {
-        title: "Notes",
-        url: "/notes"
-      },
-      {
-        title: "About us",
-        url: "/about"
-      },
-      {
-        title: "Error",
-        url: "/error"
-      },
-      {
-        title: "Home",
-        url: "/"
-      }
-    ],
-    pagination: {
-      page: 1,
-      pages: 1,
-      offset: 0,
-      limit: 100,
-      total: 5
+  result: [
+    {
+      title: "Photography",
+      url: "/photography"
+    },
+    {
+      title: "Notes",
+      url: "/notes"
+    },
+    {
+      title: "About us",
+      url: "/about"
+    },
+    {
+      title: "Error",
+      url: "/error"
+    },
+    {
+      title: "Home",
+      url: "/"
     }
-  },
+  ],
   status: "ok"
 }
 ```
@@ -331,31 +324,28 @@ console.log(await response.json());
 ```js
 {
   code: 200,
-  result: {
-    data: [
-      {
-        title: "Photography",
-        url: "/photography"
-      },
-      {
-        title: "Notes",
-        url: "/notes"
-      },
-      {
-        title: "About us",
-        url: "/about"
-      },
-      {
-        title: "Error",
-        url: "/error"
-      },
-      {
-        title: "Home",
-        url: "/"
-      }
-    ],
-    pagination: { ... }
-  },
+  result: [
+    {
+      title: "Photography",
+      url: "/photography"
+    },
+    {
+      title: "Notes",
+      url: "/notes"
+    },
+    {
+      title: "About us",
+      url: "/about"
+    },
+    {
+      title: "Error",
+      url: "/error"
+    },
+    {
+      title: "Home",
+      url: "/"
+    }
+  ],
   status: "ok"
 }
 ```
@@ -387,18 +377,15 @@ console.log(await response.json());
 ```js
 {
   code: 200,
-  result: {
-    data: [
-      {
-        title: "Photography",
-      },
-      {
-        title: "Notes",
-      },
-      ...
-    ],
-    pagination: { ... }
-  },
+  result: [
+    {
+      title: "Photography",
+    },
+    {
+      title: "Notes",
+    },
+    ...
+  ],
   status: "ok"
 }
 ```
@@ -428,18 +415,15 @@ console.log(await response.json());
 ```js
 {
   code: 200,
-  result: {
-    data: [
-      {
-        title: "PHOTOGRAPHY",
-      },
-      {
-        title: "NOTES",
-      },
-      ...
-    ],
-    pagination: { ... }
-  },
+  result: [
+    {
+      title: "PHOTOGRAPHY",
+    },
+    {
+      title: "NOTES",
+    },
+    ...
+  ],
   status: "ok"
 }
 ```
@@ -476,22 +460,19 @@ console.log(await response.json());
 ```js
 {
   code: 200,
-  result: {
-    data: [
-      {
-        title: "Explore the universe",
-        upperCaseTitle: "EXPLORE THE UNIVERSE",
-        lowerCaseTitle: "explore the universe",
-        guid: "notes/explore-the-universe",
-        date: "21.04.2018",
-        timestamp: 1524316200
-      },
-      { ... },
-      { ... },
-      ...
-    ],
-    pagination: { ... }
-  },
+  result: [
+    {
+      title: "Explore the universe",
+      upperCaseTitle: "EXPLORE THE UNIVERSE",
+      lowerCaseTitle: "explore the universe",
+      guid: "notes/explore-the-universe",
+      date: "21.04.2018",
+      timestamp: 1524316200
+    },
+    { ... },
+    { ... },
+    ...
+  ],
   status: "ok"
 }
 ```
@@ -524,24 +505,21 @@ console.log(await response.json());
 ```js
 {
   code: 200,
-  result: {
-    data: [
-      {
-        title: "Trees",
-        images: [
-          "photography/trees/cheesy-autumn.jpg",
-          "photography/trees/last-tree-standing.jpg",
-          "photography/trees/monster-trees-in-the-fog.jpg",
-          "photography/trees/sharewood-forest.jpg",
-          "photography/trees/stay-in-the-car.jpg"
-        ]
-      },
-      { ... },
-      { ... },
-      ...
-    ],
-    pagination: { ... }
-  },
+  result: [
+    {
+      title: "Trees",
+      images: [
+        "photography/trees/cheesy-autumn.jpg",
+        "photography/trees/last-tree-standing.jpg",
+        "photography/trees/monster-trees-in-the-fog.jpg",
+        "photography/trees/sharewood-forest.jpg",
+        "photography/trees/stay-in-the-car.jpg"
+      ]
+    },
+    { ... },
+    { ... },
+    ...
+  ],
   status: "ok"
 }
 ```
@@ -579,34 +557,31 @@ console.log(await response.json());
 ```js
 {
   code: 200,
-  result: {
-    data: [
-      {
-        title: "Trees",
-        images: {
-          {
-            filename: "cheesy-autumn.jpg"
-          },
-          {
-            filename: "last-tree-standing.jpg"
-          },
-          {
-            filename: "monster-trees-in-the-fog.jpg"
-          },
-          {
-            filename: "sharewood-forest.jpg"
-          },
-          {
-            filename: "stay-in-the-car.jpg"
-          }
+  result: [
+    {
+      title: "Trees",
+      images: [
+        {
+          filename: "cheesy-autumn.jpg"
+        },
+        {
+          filename: "last-tree-standing.jpg"
+        },
+        {
+          filename: "monster-trees-in-the-fog.jpg"
+        },
+        {
+          filename: "sharewood-forest.jpg"
+        },
+        {
+          filename: "stay-in-the-car.jpg"
         }
-      },
-      { ... },
-      { ... },
-      ...
-    ],
-    pagination: { ... }
-  },
+      ]
+    },
+    { ... },
+    { ... },
+    ...
+  ],
   status: "ok"
 }
 ```
@@ -615,11 +590,11 @@ console.log(await response.json());
 
 ### Pagination
 
-Whenever you query a collection (pages, files, users, roles, languages) you can limit the resultset and also paginate through entries. You've probably already seen the pagination object in the results above. It is included in all results for collections, even if you didn't specify any pagination settings.
+Whenever you query a collection (pages, files, users, roles, languages), you can paginate through its entries with the `pagination` option. The result then holds the entries in `data` and the pagination details in `pagination`. Without a `select`, `data` holds the entries as the collection renders them, e.g. the ids of pages. Without the option, the result is the plain list of all entries. The exception is a collection that your site already paginates, such as a `latest` collection defined with `$site->children()->paginate(10)`: it always comes with `data` and `pagination`, and `collection("latest").pagination.pages` reads its pagination in a query.
 
 #### `limit`
 
-You can specify a custom limit with the limit option. The default limit for collections is 100 entries.
+The `limit` option sets the number of entries per page. If you only pass a `page`, each page has 20 entries.
 
 ```js
 const response = await fetch(api, {
@@ -731,7 +706,7 @@ console.log(await response.json());
 
 ### Pagination in Subqueries
 
-Pagination settings also work for subqueries.
+Pagination settings also work for subqueries. Each paginated subquery returns its own `data` and `pagination`.
 
 ```js
 const response = await fetch(api, {
@@ -743,7 +718,6 @@ const response = await fetch(api, {
       images: {
         query: "page.images",
         pagination: {
-          page: 2,
           limit: 5,
         },
         select: {
@@ -794,7 +768,10 @@ const response = await fetch(api, {
         },
       },
       about: {
-        text: "page.text.kirbytext",
+        query: "page('about')",
+        select: {
+          text: "page.text.kirbytext",
+        },
       },
     },
   }),
@@ -823,6 +800,8 @@ return [
   ]
 ];
 ```
+
+The entry also covers subclasses.
 
 #### DocBlock Comment
 
@@ -872,6 +851,8 @@ return [
 ];
 ```
 
+The entry also covers subclasses, so `Kirby\Cms\Page::url` is blocked for your page models as well. Core and custom field methods can be blocked the same way, e.g. with `Kirby\Content\Field::toPages`. Blocking a core field method also blocks its aliases, such as `kt` for `kirbytext`.
+
 ### Blocking Classes
 
 Sometimes you might want to reduce access to various parts of the system. This can be done by blocking individual methods (see above) or by blocking entire classes.
@@ -888,7 +869,7 @@ return [
 ];
 ```
 
-Now, access to any user is blocked.
+Now, access to any user is blocked, including users with a custom user model.
 
 ### Custom Classes and Interceptors
 
@@ -899,15 +880,24 @@ return [
   'kql' => [
     'interceptors' => [
       'Kirby\Cms\System' => 'SystemInterceptor'
+    ],
+    'methods' => [
+      'allowed' => [
+        'Kirby\Cms\App::system'
+      ]
     ]
   ]
 ];
 ```
 
+The examples in this section and the next one reach the system with `kirby.system`. Queries cannot call `$kirby->system()` by default, so the config also allows `Kirby\Cms\App::system`.
+
+An interceptor also applies to subclasses of its class, so an interceptor for `Kirby\Cms\Page` covers your page models. If several classes in the inheritance chain have an interceptor, the one for the nearest class wins.
+
 You can put the class for such a custom interceptor in a plugin for example.
 
 ```php
-class SystemInterceptor extends Kirby\Kql\Interceptors\Interceptor
+class SystemInterceptor extends Kirby\Kql\Interceptor
 {
   public const CLASS_ALIAS = 'system';
 
@@ -929,18 +919,26 @@ Interceptor classes are pretty straight forward. With the `CLASS_ALIAS` you can 
 The `allowedMethods` method must return an array of all methods that can be access for this object. In addition to that you can also create your own custom methods in an interceptor that will then become available in KQL.
 
 ```php
-class SystemInterceptor extends Kirby\Kql\Interceptors\Interceptor
+class SystemInterceptor extends Kirby\Kql\Interceptor
 {
   ...
 
-  public function isReady()
+  public function allowedMethods(): array
+  {
+    return [
+      'isInstallable',
+      'isReady',
+    ];
+  }
+
+  protected function isReady()
   {
     return 'yes it is!';
   }
 }
 ```
 
-This custom method can now be used with `kirby.system.isReady` in KQL and will return `yes it is!`
+This custom method can now be used with `kirby.system.isReady` in KQL and will return `yes it is!`. A query only reaches the methods listed in `allowedMethods()`, whether they are public or protected, and `Kirby\Cms\System::isReady` in `kql.methods.blocked` can still block it. Keep such methods protected, so that PHP code calling the interceptor cannot skip these lists either.
 
 ### Unintercepted Classes
 
@@ -953,12 +951,17 @@ return [
       'allowed' => [
         'Kirby\Cms\System'
       ]
+    ],
+    'methods' => [
+      'allowed' => [
+        'Kirby\Cms\App::system'
+      ]
     ]
   ]
 ];
 ```
 
-This will introduce full access to all public class methods. This can be very risky though and you should avoid this if possible.
+Queries such as `kirby.system.isLocal` then call the method of the system object directly. This will introduce full access to all public class methods, for the class and its subclasses, unless an interceptor applies. This can be very risky though and you should avoid this if possible.
 
 ### No Mutations
 
@@ -984,4 +987,4 @@ KQL only offers access to data in your site. It does not support any mutations. 
 
 ## License
 
-[MIT](./LICENSE) License © 2020-2023 [Bastian Allgeier](https://getkirby.com)
+[MIT](./LICENSE.md) License © 2020 [Bastian Allgeier](https://getkirby.com)

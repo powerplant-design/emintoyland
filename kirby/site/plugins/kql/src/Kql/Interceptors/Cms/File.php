@@ -46,6 +46,8 @@ class File extends Model
 				'name',
 				'niceSize',
 				'orientation',
+				'permalink',
+				'previewUrl',
 				'ratio',
 				'resize',
 				'size',
@@ -54,17 +56,18 @@ class File extends Model
 				'templateSiblings',
 				'thumb',
 				'type',
+				'url',
 				'width'
 			]
 		);
 	}
 
-	public function dimensions(): array
+	protected function dimensions(): array
 	{
 		return $this->object->dimensions()->toArray();
 	}
 
-	public function exif(): array
+	protected function exif(): array
 	{
 		return $this->object->exif()->toArray();
 	}

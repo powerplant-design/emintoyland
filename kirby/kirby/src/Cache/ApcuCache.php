@@ -7,17 +7,13 @@ use APCUIterator;
 /**
  * APCu Cache Driver
  *
- * @package   Kirby Cache
- * @author    Bastian Allgeier <bastian@getkirby.com>
- * @link      https://getkirby.com
  * @copyright Bastian Allgeier
  * @license   https://opensource.org/licenses/MIT
  */
 class ApcuCache extends Cache
 {
 	/**
-	 * Returns whether the cache is ready to
-	 * store values
+	 * Returns whether the cache is ready to store values
 	 */
 	public function enabled(): bool
 	{
@@ -39,7 +35,7 @@ class ApcuCache extends Cache
 	public function flush(): bool
 	{
 		if (empty($this->options['prefix']) === false) {
-			return apcu_delete(new APCUIterator('!^' . preg_quote($this->options['prefix']) . '!'));
+			return apcu_delete(new APCUIterator('!^' . preg_quote($this->options['prefix'] . '/') . '!'));
 		}
 
 		return apcu_clear_cache();
@@ -76,8 +72,8 @@ class ApcuCache extends Cache
 	public function set(string $key, $value, int $minutes = 0): bool
 	{
 		$key     = $this->key($key);
-		$value   = (new Value($value, $minutes))->toJson();
+		$value   = new Value($value, $minutes);
 		$expires = $this->expiration($minutes);
-		return apcu_store($key, $value, $expires);
+		return apcu_store($key, $value->toJson(), $expires);
 	}
 }

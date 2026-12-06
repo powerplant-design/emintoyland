@@ -6,7 +6,6 @@
 :root:has(.k-panel[data-theme="light"]) {
   color-scheme: light;
   --panel-color-back: #FFF2F7;
-  --color-background: #FFF2F7;
 }
 
 [data-theme="light"] {
@@ -22,7 +21,6 @@
   --color-gray-boost: 0%;
 
   /* === SURFACES === */
-  --color-background: #FFF2F7;      /* main page bg — soft pink */
   --color-frame-back: #FFF5F9;      /* section/frame bg */
   --panel-color-back: #FFF2F7;      /* Panel container */
   --header-color-back: #FFF2F7;     /* header bar */
@@ -59,7 +57,7 @@
   /* === TEXT === */
   --color-text: #3D1A2B;            /* dark pink-brown */
   --color-text-dimmed: #9A6B7F;     /* muted pink */
-  --color-text-light: #C0809E;      /* lighter pink text */
+  --color-text-dimmed: #C0809E;    /* was --color-text-light (removed in v6) */
   --color-black: #3D1A2B;
   --color-white: #FFFFFF;
   --dropdown-color-text: #3D1A2B;   /* dropdown menu text */
@@ -130,7 +128,6 @@
   --block-figure-back: #FFF0F5;
 
   /* === THEME === */
-  --theme-bg: #FFF2F7;
   --theme-color-back: #FFF8FC;
   --theme-color-border: #FCE4EC;
   --theme-color-text: #3D1A2B;

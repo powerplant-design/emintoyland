@@ -4,14 +4,14 @@ namespace Kirby\Kql\Interceptors\Cms;
 
 use Kirby\Kql\Interceptor;
 
-class Model extends Interceptor
+abstract class Model extends Interceptor
 {
 	public const CLASS_ALIAS = 'model';
 
 	public function __call($method, array $args = [])
 	{
 		if ($this->isAllowedMethod($method) === true) {
-			return $this->object->$method(...$args);
+			return $this->callMethod($method, $args);
 		}
 
 		if (method_exists($this->object, $method) === false) {
@@ -66,17 +66,23 @@ class Model extends Interceptor
 			'apiUrl',
 			'blueprint',
 			'content',
-			'dragText',
 			'exists',
 			'id',
 			'mediaUrl',
 			'modified',
 			'permissions',
 			'panel',
-			'permalink',
-			'previewUrl',
-			'url',
+			'uuid',
 			'version'
+		];
+	}
+
+	protected function allowedMethodsForParents()
+	{
+		return [
+			'parent',
+			'parentId',
+			'site',
 		];
 	}
 
@@ -97,18 +103,13 @@ class Model extends Interceptor
 		];
 	}
 
-	protected function allowedMethodsForParents()
+	protected function permissions(): array
 	{
-		return [
-			'parent',
-			'parentId',
-			'parentModel',
-			'site',
-		];
+		return $this->object->guards()->availability();
 	}
 
-	public function uuid(): string
+	protected function uuid(): string|null
 	{
-		return $this->object->uuid()->toString();
+		return $this->object->uuid()?->toString();
 	}
 }

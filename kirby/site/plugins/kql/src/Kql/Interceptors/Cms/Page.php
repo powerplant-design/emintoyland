@@ -46,22 +46,26 @@ class Page extends Model
 				'isSortable',
 				'isUnlisted',
 				'num',
+				'parentModel',
+				'permalink',
+				'previewUrl',
 				'slug',
 				'status',
 				'template',
 				'title',
 				'uid',
 				'uri',
+				'url',
 			]
 		);
 	}
 
-	public function intendedTemplate(): string
+	protected function intendedTemplate(): string
 	{
 		return $this->object->intendedTemplate()->name();
 	}
 
-	public function template(): string
+	protected function template(): string
 	{
 		return $this->object->template()->name();
 	}

@@ -8,21 +8,31 @@ use Kirby\Cms\Collection;
 use Kirby\Toolkit\Str;
 
 /**
- * ...
- *
- * @package   Kirby KQL
- * @author    Bastian Allgeier <bastian@getkirby.com>
- * @link      https://getkirby.com
  * @copyright Bastian Allgeier
- * @license   https://getkirby.com/license
+ * @license   https://opensource.org/licenses/MIT
  */
 class Kql
 {
+	/**
+	 * Calls the method on the model like a query does:
+	 * an interceptor only through its `__call()`, so that
+	 * a selected key cannot reach the interceptor's own
+	 * public methods without the allow and block lists
+	 */
+	protected static function call(object $model, string $method): mixed
+	{
+		if ($model instanceof Interceptor) {
+			return $model->__call($method);
+		}
+
+		return $model->$method();
+	}
+
 	public static function fetch($model, $key, $selection)
 	{
 		// simple key/value
 		if ($selection === true) {
-			return static::render($model->$key());
+			return static::render(static::call($model, $key));
 		}
 
 		// selection without additional query
@@ -31,7 +41,7 @@ class Kql
 			empty($selection['query']) === true
 		) {
 			return static::select(
-				$model->$key(),
+				static::call($model, $key),
 				$selection['select'] ?? null,
 				$selection['options'] ?? []
 			);
@@ -60,6 +70,12 @@ class Kql
 
 	public static function render($value)
 	{
+		// arrays can hold objects, e.g. from `pluck()`, which
+		// must not reach the response without their interceptor
+		if (is_array($value) === true) {
+			return array_map(static::render(...), $value);
+		}
+
 		if (is_object($value) === true) {
 			// replace actual object with intercepting proxy class
 			$object = Interceptor::replace($value);
@@ -72,7 +88,7 @@ class Kql
 				return $object->toArray();
 			}
 
-			throw new Exception('The object "' . get_class($object) . '" cannot be rendered. Try querying one of its methods instead.');
+			throw new Exception('The object "' . $object::class . '" cannot be rendered. Try querying one of its methods instead.');
 		}
 
 		return $value;
@@ -115,16 +131,18 @@ class Kql
 		array|string|null $select = null,
 		array $options = []
 	) {
-		if ($select === null) {
-			return static::render($data);
-		}
-
 		if ($select === '?') {
 			return static::help($data);
 		}
 
+		// collections also without a select,
+		// so that the pagination applies to them
 		if ($data instanceof Collection) {
 			return static::selectFromCollection($data, $select, $options);
+		}
+
+		if ($select === null) {
+			return static::render($data);
 		}
 
 		if (is_object($data) === true) {
@@ -149,11 +167,10 @@ class Kql
 			}
 
 			if (is_int($key) === true) {
-				$key       = $selection;
-				$selection = true;
+				$key = $selection;
 			}
 
-			$result[$key] = $array[$key] ?? null;
+			$result[$key] = static::render($array[$key] ?? null);
 		}
 
 		return $result;
@@ -164,17 +181,25 @@ class Kql
 	 */
 	public static function selectFromCollection(
 		Collection $collection,
-		array|string $select,
+		array|string|null $select,
 		array $options = []
 	): array {
 		if ($options['pagination'] ?? false) {
-			$collection = $collection->paginate($options['pagination']);
+			// `paginate()` would set the pagination on the original,
+			// which a model returns again later
+			$collection = $collection->clone()->paginate($options['pagination']);
 		}
 
-		$data = [];
+		// without a select, the entries are rendered
+		// like the collection itself, e.g. as ids
+		if ($select === null) {
+			$data = static::render($collection);
+		} else {
+			$data = [];
 
-		foreach ($collection as $model) {
-			$data[] = static::selectFromObject($model, $select);
+			foreach ($collection as $model) {
+				$data[] = static::selectFromObject($model, $select);
+			}
 		}
 
 		if ($pagination = $collection->pagination()) {

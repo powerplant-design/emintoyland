@@ -98,11 +98,11 @@ We use an [`.editorconfig`](https://editorconfig.org) file to enforce basic form
 
 #### Backend (PHP)
 
-We use [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) to ensure a consistent style for our PHP code. It is mainly based on [PSR-12](https://www.php-fig.org/psr/psr-12/). Run `composer fix` in the `kirby` folder to check for inconsistencies and fix them (this runs PHP CS Fixer through [`cpx`](#development-setup), no separate installation needed). Our automated PR checks will fail if there are code style issues with your code.
+We use [getkirby/php-cs](https://github.com/getkirby/php-cs) to ensure a consistent style for our PHP code. Run `composer fix` in the `kirby` folder to check for inconsistencies and fix them (this runs it through [`cpx`](#development-setup), no separate installation needed). Our automated PR checks will fail if there are code style issues with your code.
 
-#### Frontend/Panel (JavaScript, Vue)
+#### Frontend/Panel (JavaScript, TypeScript, Vue)
 
-We use [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) to ensure a consistent style for our JavaScript and Vue code. After running `npm install` in the `kirby/panel` folder, you can run `npm run format` to check for inconsistencies and `npm run format:fix` to fix them. We also use [ESLint](https://eslint.org) which you can use by running `npm run lint` and/or `npm run lint:fix`.
+We use [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) to ensure a consistent style for our JavaScript, TypeScript and Vue code. After running `npm install` in the `kirby/panel` folder, you can run `npm run format` to check for inconsistencies and `npm run format:fix` to fix them. We also use [ESLint](https://eslint.org) which you can use by running `npm run lint` and/or `npm run lint:fix`.
 
 ### Documentation
 
@@ -123,6 +123,8 @@ We also document Kirby on the Kirby website at <https://getkirby.com>. However w
 ### Tests
 
 Unit and integration tests help us prevent regressions when we make changes to the code. Every bug fix should also add a unit test for the fixed bug to make sure we won't re-introduce the same problem later down the road. Every new feature should be accompanied by unit tests to protect it from breaking through future changes.
+
+Our PR checks use the shared workflows from [getkirby/actions](https://github.com/getkirby/actions), which run the same composer and npm scripts as you do locally. To run all of them before you open a PR, use `composer ci` in the `kirby` folder and `npm run ci` in `kirby/panel`.
 
 #### Backend (PHP)
 
@@ -149,7 +151,7 @@ The Panel doesn't have extensive test coverage yet. That's an area we are still 
 We use [vitest](https://vitest.dev) for unit tests for JavaScript. Tests are placed in a `*.test.js` file next to the actual JavaScript file. Run them from the `kirby/panel` folder with:
 
 ```bash
-npm run test:unit
+npm run test
 ```
 
 ### Commit messages

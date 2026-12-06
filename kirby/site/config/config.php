@@ -10,10 +10,7 @@ return [
     ],
     'panel' => [
         'theme' => 'light',
-        'css' => 'assets/css/panel.css',
-        'vue' => [
-            'compiler' => false
-        ]
+        'css' => 'assets/css/panel.css'
     ],
     'content' => [
         'salt' => '30871fc62c00bb2bdf11f18ea95800c53bc84ad4a4eebe2633832c6cde193942'
