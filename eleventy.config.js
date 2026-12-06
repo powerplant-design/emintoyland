@@ -23,6 +23,7 @@ export default function (eleventyConfig) {
     },
     htmlOptions: {
       imgAttributes: {
+        loading: "lazy",
         decoding: "async",
         sizes: "100vw",
       },
