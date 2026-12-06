@@ -73,13 +73,9 @@ function initNavbar() {
         if (link && navbar.getAttribute('data-state') === 'active') {
           e.preventDefault();
           e.stopPropagation();
-          closeMenu();
-          var swup = window.__swup;
-          if (swup) {
-            swup.navigate(link.getAttribute('href'));
-          } else {
+          closeMenu(function() {
             window.location.href = link.getAttribute('href');
-          }
+          });
         }
       });
     }

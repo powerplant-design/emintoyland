@@ -135,7 +135,7 @@ ul, ol {
   padding-block-start: calc(var(--navbar-height) + var(--space-xs));
 }
 
-.navbar--home ~ #swup .main-content {
+.navbar--home ~ #main-content .main-content {
   padding-block-start: 0;
 }
 

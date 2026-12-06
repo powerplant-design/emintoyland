@@ -99,15 +99,4 @@ function initLenis() {
   requestAnimationFrame(raf);
 }
 
-function destroyLenis() {
-  revealObserver?.disconnect();
-  revealObserver = null;
-  lenis?.destroy();
-  lenis = null;
-  toyLeft = null;
-  toyRight = null;
-  heroToyLeft = null;
-  heroToyRight = null;
-}
-
-export { initLenis, destroyLenis };
+export { initLenis };

@@ -1,23 +1,19 @@
-/* Swup page transitions */
-.transition-fade {
-  opacity: 1;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+/* Page transitions — browser-native cross-document view transitions.
+   Same-site link clicks cross-fade instead of painting instantly.
+   Browsers without support (e.g. Firefox) just navigate instantly.
+   Tune 0.4s linear if it ever reads too fast or slow. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: linear;
+  }
 }
 
-html.is-animating .transition-fade {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-html.is-leaving .transition-fade {
-  transition-duration: 0.35s;
-}
-
-html.is-entering .transition-fade {
-  transition-duration: 0.5s;
-}
-
-/* Card leave animation */
+/* Card leave animation (work + blog filters) */
 @keyframes card-leave {
   to {
     opacity: 0;
