@@ -19,6 +19,27 @@ tabs:
             multiple: false
             layout: cards
             parent: page
+          marqueeText: fields/marquee
+  aboutBody:
+    label: About Body
+    columns:
+      - width: 1/1
+        fields:
+          aboutBodyHeading:
+            label: Heading
+            type: text
+            help: Optional — leave empty if the body section should start with its markdown headings
+          aboutBodyText:
+            label: Content
+            type: textarea
+            size: large
+          aboutBodyImage:
+            label: Image
+            type: files
+            multiple: false
+            layout: cards
+            parent: page
+            help: Shown on the left, content on the right
   credentials:
     label: Credentials
     columns:

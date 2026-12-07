@@ -1,0 +1,6 @@
+# Shared marquee banner field — reuse across page blueprints
+# Usage: marqueeText: fields/marquee
+
+label: Divider Banner Text
+type: text
+help: Repeats across the horizontal scrolling banner at the end of this page. Emojis welcome (e.g. "Live, laugh, lube! 💦💦💦")

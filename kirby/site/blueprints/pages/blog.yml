@@ -8,6 +8,8 @@ tabs:
         status: all
         layout: cards
         size: small
+        sortBy: publishedDate desc
+        sortable: false
         image: page.featuredImage.toFile
         create:
           - blog-post
@@ -23,6 +25,7 @@ tabs:
             label: Body
             type: textarea
             size: small
+          marqueeText: fields/marquee
   seo:
     label: SEO
     columns:

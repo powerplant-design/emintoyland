@@ -12,6 +12,7 @@ tabs:
             label: Body Text
             type: textarea
             size: large
+          marqueeText: fields/marquee
   seo:
     label: SEO
     columns:

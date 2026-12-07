@@ -28,6 +28,7 @@ tabs:
             type: text
             width: 1/2
             default: /work/?type=writing
+          marqueeText: fields/marquee
   pricing:
     label: Pricing
     columns:

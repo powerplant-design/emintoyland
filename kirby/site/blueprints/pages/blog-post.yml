@@ -26,8 +26,9 @@ tabs:
           tags:
             label: Tags
             type: tags
-            options: query
-            query: page("blog").children.pluck("tags", ",", true)
+            options:
+              type: query
+              query: page("blog").children.pluck("tags", ",", true)
             help: Filter categories for blog posts
           body:
             label: Body

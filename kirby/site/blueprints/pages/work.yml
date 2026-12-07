@@ -8,6 +8,8 @@ tabs:
         status: all
         layout: cards
         size: small
+        sortBy: publishedDate desc
+        sortable: false
         image: page.workImage.toFile
         info: "{{ page.workType }}"
         create:
@@ -24,6 +26,7 @@ tabs:
             label: Body
             type: textarea
             size: small
+          marqueeText: fields/marquee
   seo:
     label: SEO
     columns:

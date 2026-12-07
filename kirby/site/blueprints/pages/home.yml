@@ -36,6 +36,7 @@ tabs:
             width: 1/2
             placeholder: /about
             default: /about
+          marqueeText: fields/marquee
   showcase:
     label: Showcase
     columns:
