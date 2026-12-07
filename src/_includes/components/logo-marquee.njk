@@ -1,0 +1,26 @@
+{% set marqueeFill = "FC47B3" %}
+{% if publications and publications | length %}
+<aside class="logo-marquee" aria-label="Featured in">
+  <div class="logo-marquee__track">
+    {% for i in range(2) %}
+      <div class="logo-marquee__group" {% if i == 0 %}aria-hidden="true"{% endif %}>
+        {% for r in range(3) %}
+          {% for pub in publications %}
+            {% set logoUrl = pub.logo %}
+            {% if logoUrl and ".svg" in logoUrl %}
+              {% set logoUrl = logoUrl ~ "?fill=" ~ marqueeFill %}
+            {% endif %}
+            <span class="logo-marquee__item{% if not pub.logo %} logo-marquee__item--text{% endif %}">
+              {% if logoUrl %}
+                <img src="{{ logoUrl }}" alt="{{ pub.title }}" loading="lazy" sizes="120px"{% if ".svg" in pub.logo or ".gif" in pub.logo %} eleventy:ignore{% endif %}>
+              {% else %}
+                {{ pub.title }}
+              {% endif %}
+            </span>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</aside>
+{% endif %}

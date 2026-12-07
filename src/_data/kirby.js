@@ -244,7 +244,7 @@ export default async function () {
       select: {
         title: true, slug: true, uri: true, uuid: true,
         workType: true, workLink: true, workLinkLabel: true,
-        workImage: true, workHeroImage: true,
+        workImage: true, workHeroImage: true, publication: true,
         publishedDate: true, text: true,
         body: true, modified: true,
         seoTitle: true, seoDescription: true,
@@ -308,6 +308,31 @@ export default async function () {
       };
     })
   );
+
+  // Publications collection: title, website, logo. Optional — returns []
+  // if the collection doesn't exist yet.
+  let publications = [];
+  const rawPublications = await query({
+    query: 'page("publications").children.listed',
+    select: { title: true, website: true, logo: true, uuid: true, uri: true, slug: true },
+  }).catch(() => null);
+  if (Array.isArray(rawPublications)) {
+    publications = await Promise.all(
+      rawPublications.map(async (p) => {
+        const logo = await resolveFileWithMeta(`page("publications/${p.slug}")`, p.logo, p.title);
+        return { ...p, logo: logo.url, logoAlt: logo.alt };
+      })
+    );
+    // Resolve each work item's publication page ref (page://uuid) against
+    // this list — publications and work items stay independent
+    const pubByUuid = Object.fromEntries(
+      publications.map((p) => [cleanFieldValue(p.uuid || ""), p])
+    );
+    for (const item of workItems) {
+      const ref = cleanFieldValue(item.publication || "");
+      item.publication = pubByUuid[ref] || null;
+    }
+  }
 
   // Resolve page images with alt text
   const resolvedPages = await Promise.all(
@@ -448,5 +473,5 @@ export default async function () {
     blogPosts.flatMap(p => (p.tags || "").split(",").map(t => t.trim().toLowerCase()).filter(Boolean))
   )];
 
-  return { all, blogTags, settings: { ...settings, logo: logo.url, logoAlt: logo.alt, seoDefaultImage: seoDefaultImage.url, newsletterImage: newsletterImage.url, newsletterImageAlt: newsletterImage.alt, siteImages, nav: parseStructure(settings.nav) } };
+  return { all, publications, blogTags, settings: { ...settings, logo: logo.url, logoAlt: logo.alt, seoDefaultImage: seoDefaultImage.url, newsletterImage: newsletterImage.url, newsletterImageAlt: newsletterImage.alt, siteImages, nav: parseStructure(settings.nav) } };
 }

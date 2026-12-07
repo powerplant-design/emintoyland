@@ -10,15 +10,19 @@ Worklink: https://open.spotify.com/episode/49Y9bv2FZl1ZPvlSaIIC8C?si=a5dafd500ba
 
 ----
 
+Publication: - 'page://8qajhtylqydzqyig'
+
+----
+
 Worklinklabel: Listen now
 
 ----
 
-Workimage: - sex-school-thumb.png
+Workimage: - 'file://s1aumzbxk5wz731k'
 
 ----
 
-Workheroimage: - sex-school-photo.jpg
+Workheroimage: - 'file://rcuhoevogk2lgs0w'
 
 ----
 

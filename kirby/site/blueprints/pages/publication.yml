@@ -1,0 +1,23 @@
+title: Publication
+tabs:
+  content:
+    label: Publication
+    columns:
+      - width: 1/1
+        fields:
+          title:
+            label: Name
+            type: text
+            required: true
+            help: Publication name, e.g. "Glamour"
+          website:
+            label: Website
+            type: url
+            help: Link to the publication's homepage
+          logo:
+            label: Logo
+            type: files
+            multiple: false
+            layout: cards
+            parent: page
+            help: Logo image (SVG or PNG, wide format works best in the marquee)

@@ -13,11 +13,22 @@
 /* Homepage hero — lead text steps up a size on the homepage only */
 body[data-page='home'] {
   .hero {
-    background-image: radial-gradient(var(--color-bg), var(--color-bg-light));
+    background: var(--color-bg-light);
+    padding-block-end: 0;
   }
 
   .hero__text {
       font-size: var(--step-0-1);
+  }
+
+  /* Homepage hero takes less vertical height so the publication logo
+     marquee below it stays on screen together with it */
+  .hero__inner {
+    min-height: calc(90svh - var(--navbar-height));
+  }
+
+  .hero__image img {
+    max-height: calc(80svh - var(--navbar-height));
   }
 
   /* Logo + nav pills slide down from above the screen once the splash

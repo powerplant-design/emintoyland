@@ -10,11 +10,15 @@ Worklink: https://www.stuff.co.nz/
 
 ----
 
+Publication: - 'page://tk3igcvctxlcwuxa'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - consent-sex-toys.png
+Workimage: - 'file://krmbcquf3f1stegm'
 
 ----
 

@@ -10,11 +10,15 @@ Worklink: https://www.stuff.co.nz/life-style/wellbeing/300446396/the-road-to-nor
 
 ----
 
+Publication: - 'page://tk3igcvctxlcwuxa'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - stuff-road-to-normalising.png
+Workimage: - 'file://ye2d9t0vrafgknw8'
 
 ----
 

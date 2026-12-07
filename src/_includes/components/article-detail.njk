@@ -33,6 +33,12 @@
       {% if externalLink %}
         <a href="{{ externalLink }}" class="button button-primary button-small" target="_blank" rel="noopener">{{ externalLinkLabel if externalLinkLabel else "View original" }} ></a>
       {% endif %}
+      {% if page.publication %}
+        <p class="article-detail__publication">
+          <span class="article-detail__date-label">Featured in</span>
+          <a href="{{ page.publication.website }}" target="_blank" rel="noopener">{{ page.publication.title }}</a>
+        </p>
+      {% endif %}
       <a href="{{ backLink }}" class="button button-secondary button-small">{{ backLabel }}</a>
     </aside>
     <div class="article-detail__content flow">

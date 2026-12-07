@@ -1,0 +1,17 @@
+Title: Cosmopolitan
+
+----
+
+Website: https://www.cosmopolitan.com/
+
+----
+
+Logo: - logo-cosmo.svg
+
+----
+
+Status: listed
+
+----
+
+Uuid: oxprnmsh9asrtfry

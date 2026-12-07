@@ -10,15 +10,19 @@ Worklink:
 
 ----
 
+Publication: - 'page://w9delephwria7z78'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - the-post-sex-education.png
+Workimage: - 'file://ftkpz1osrictph6i'
 
 ----
 
-Workheroimage: - the-post-sex-education.png
+Workheroimage: - 'file://ftkpz1osrictph6i'
 
 ----
 

@@ -1,0 +1,13 @@
+Title: HUD
+
+----
+
+Website: https://www.hudapp.com/
+
+----
+
+Logo: - 'file://qmldg9jznpfxubtw'
+
+----
+
+Uuid: fyp693btylfcsddk

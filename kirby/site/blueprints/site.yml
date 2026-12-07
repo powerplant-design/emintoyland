@@ -20,6 +20,8 @@ tabs:
               - blog-post
               - work
               - work-item
+              - publications
+              - publication
               - category
               - thanks
               - contact

@@ -13,6 +13,10 @@ Worklinklabel: Read article
 
 ----
 
+Publication: - 'page://jc0m9lzof0ufjxkb'
+
+----
+
 Workimage: - news-com-au.png
 
 ----

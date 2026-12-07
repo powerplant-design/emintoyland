@@ -4,7 +4,7 @@
 
 .banner {
   overflow: hidden;
-  border-block: 1px solid var(--color-border);
+  border-block-start: 1px solid var(--color-border);
   background: var(--color-honeydew);
   padding-block: var(--space-2xs);
 }
@@ -21,12 +21,13 @@
 }
 
 .banner__item {
-  padding-inline: var(--space-m);
+  padding-inline: var(--space-xl);
   font-family: var(--font-heading-condensed);
-  font-size: var(--step-1);
+  font-size: var(--step-2);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-text);
+  letter-spacing: -2px;
+  color: var(--color-text-light);
 }
 
 @keyframes banner-marquee {

@@ -10,15 +10,19 @@ Worklink: https://www.youtube.com/@adulttoymegastore
 
 ----
 
+Publication: - 'page://8qajhtylqydzqyig'
+
+----
+
 Worklinklabel: 
 
 ----
 
-Workimage: - eit-atms-tv.jpg
+Workimage: - 'file://kzpsgkrfr3g5soh0'
 
 ----
 
-Workheroimage: - eit-atms-tv.jpg
+Workheroimage: - 'file://kzpsgkrfr3g5soh0'
 
 ----
 

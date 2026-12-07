@@ -222,6 +222,10 @@
 }
 
 .bg-honeydew {
+  background: linear-gradient(0deg, var(--color-bg-light), var(--color-bg-light), var(--color-honeydew-light), var(--color-honeydew-light), var(--color-honeydew));
+}
+
+.bg-honeydew-reverse {
   background: linear-gradient(180deg, var(--color-bg-light), var(--color-bg-light), var(--color-honeydew-light), var(--color-honeydew-light), var(--color-honeydew));
 }
 
@@ -235,7 +239,7 @@
 
 .bg-pizzaz {
   
-  background: linear-gradient(-180deg, var(--color-bg), var(--color-pizzaz-light), var(--color-pizzaz-light));
+  background: linear-gradient(180deg, var(--color-bg), var(--color-pizzaz-light), var(--color-pizzaz-light));
 }
 
 .padding-bottom {

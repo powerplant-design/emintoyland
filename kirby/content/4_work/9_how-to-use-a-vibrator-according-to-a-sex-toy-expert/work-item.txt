@@ -10,15 +10,19 @@ Worklink:
 
 ----
 
+Publication: - 'page://1u5mcq0kxuqgtlyj'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - glamour-vibrator.png
+Workimage: - 'file://n8v1mtaje2wzyilj'
 
 ----
 
-Workheroimage: - glamour-vibrator.png
+Workheroimage: - 'file://n8v1mtaje2wzyilj'
 
 ----
 

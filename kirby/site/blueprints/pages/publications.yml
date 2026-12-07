@@ -1,0 +1,14 @@
+title: Publications
+tabs:
+  subpages:
+    label: Publications
+    sections:
+      items:
+        type: pages
+        status: all
+        layout: cards
+        size: small
+        image: page.logo.toFile
+        info: "{{ page.website }}"
+        create:
+          - publication

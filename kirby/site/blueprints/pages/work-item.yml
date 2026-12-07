@@ -16,6 +16,15 @@ tabs:
           workLink:
             label: External Link
             type: url
+          publication:
+            label: Publication
+            type: pages
+            multiple: false
+            query: page("publications").children.listed
+            layout: cards
+            image: page.logo.toFile
+            info: "{{ page.website }}"
+            help: Optional — the publication this piece was written for or featured in (add publications under the Publications page)
           workLinkLabel:
             label: Link Button Text
             type: text

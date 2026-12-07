@@ -1,0 +1,59 @@
+/* Logo marquee — publications strip, full width, edges fade out.
+   Data-driven: every listed publication (name + optional logo) under
+   the Publications page in the Panel appears automatically. Logos are
+   optional; publications without one show their name instead. */
+
+.logo-marquee {
+  background-color: var(--color-bg-light);
+  overflow: hidden;
+  padding-block-end: var(--space-l);
+  border-block-end: 1px solid var(--color-border);
+  /* -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); */
+}
+
+.logo-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 60s linear infinite;
+}
+
+.logo-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding-inline: var(--space-2xl);
+}
+
+.logo-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.85;
+}
+
+.logo-marquee__item img {
+  height: var(--space-l);
+  width: auto;
+}
+
+/* Publications without a logo yet: styled name */
+.logo-marquee__item--text {
+  font-family: var(--font-heading-condensed);
+  font-size: var(--step-3);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--color-pink);
+  white-space: nowrap;
+}
+
+@keyframes logo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee__track {
+    animation: none;
+  }
+}

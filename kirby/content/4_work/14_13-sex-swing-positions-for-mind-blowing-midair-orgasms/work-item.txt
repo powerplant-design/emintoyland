@@ -10,15 +10,19 @@ Worklink:
 
 ----
 
+Publication: - 'page://oxprnmsh9asrtfry'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - cosmo-sex-swings.png
+Workimage: - 'file://zomb9fn8x5x3v1wp'
 
 ----
 
-Workheroimage: - cosmo-sex-swings.png
+Workheroimage: - 'file://zomb9fn8x5x3v1wp'
 
 ----
 

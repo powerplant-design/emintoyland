@@ -10,15 +10,19 @@ Worklink:
 
 ----
 
+Publication: - 'page://yslsomy3kw8tg2zt'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - womens-health-quiet-vibrators.png
+Workimage: - 'file://x9k89gckcmlabzwf'
 
 ----
 
-Workheroimage: - womens-health-quiet-vibrators.png
+Workheroimage: - 'file://x9k89gckcmlabzwf'
 
 ----
 

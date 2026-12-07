@@ -31,6 +31,8 @@ layout: base.njk
   {% set ctaText = page.heroCtaText %}
   {% set ctaLink = page.heroCtaLink %}
   {% include "components/hero-home.njk" %}
+  {% set publications = kirby.publications %}
+  {% include "components/logo-marquee.njk" %}
   {% include "components/showcase-cards.njk" %}
   {% set heading = page.aboutHeading %}
   {% set text = page.aboutText %}

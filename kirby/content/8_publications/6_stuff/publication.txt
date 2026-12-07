@@ -1,0 +1,17 @@
+Title: Stuff
+
+----
+
+Website: https://www.stuff.co.nz/
+
+----
+
+Logo: - 'file://xldlsojpvzxgpwbs'
+
+----
+
+Status: listed
+
+----
+
+Uuid: tk3igcvctxlcwuxa

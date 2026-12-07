@@ -10,15 +10,19 @@ Worklink: https://www.womenshealthmag.com/
 
 ----
 
+Publication: - 'page://yslsomy3kw8tg2zt'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - pegging-article.png
+Workimage: - 'file://346mp0qr37d6wz85'
 
 ----
 
-Workheroimage: - pegging-article.png
+Workheroimage: - 'file://346mp0qr37d6wz85'
 
 ----
 

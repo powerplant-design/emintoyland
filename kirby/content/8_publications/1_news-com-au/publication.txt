@@ -1,0 +1,17 @@
+Title: news.com.au
+
+----
+
+Website: https://www.news.com.au/
+
+----
+
+Logo: - logo-news.svg
+
+----
+
+Status: listed
+
+----
+
+Uuid: jc0m9lzof0ufjxkb

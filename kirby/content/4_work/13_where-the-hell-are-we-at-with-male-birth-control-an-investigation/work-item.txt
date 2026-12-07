@@ -7,17 +7,22 @@ Worktype: Writing
 ----
 
 Worklink: https://www.hudapp.com/blog/where-the-hell-are-we-at-with-male-birth-control-an-investigation
+
+----
+
+Publication: - 'page://fyp693btylfcsddk'
+
 ----
 
 Worklinklabel: Read article
 
 ----
 
-Workimage: - hud-male-birth-control.png
+Workimage: - 'file://zen6jayojer8u2oz'
 
 ----
 
-Workheroimage: - hud-male-birth-control.png
+Workheroimage: - 'file://zen6jayojer8u2oz'
 
 ----
 

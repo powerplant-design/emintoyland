@@ -1,0 +1,17 @@
+Title: Glamour
+
+----
+
+Website: https://www.glamour.com/
+
+----
+
+Logo: - logo-glamour.svg
+
+----
+
+Status: listed
+
+----
+
+Uuid: 1u5mcq0kxuqgtlyj

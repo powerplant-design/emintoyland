@@ -10,11 +10,15 @@ Worklink: https://www.cosmopolitan.com/
 
 ----
 
+Publication: - 'page://oxprnmsh9asrtfry'
+
+----
+
 Worklinklabel: Read article
 
 ----
 
-Workimage: - cosmo-swinging.png
+Workimage: - 'file://qnd2t8x8rmqcduso'
 
 ----
 
