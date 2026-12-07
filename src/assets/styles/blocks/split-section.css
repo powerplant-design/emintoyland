@@ -1,20 +1,22 @@
+/* Split section — full-bleed image filling one column edge-to-edge,
+   centered content in the other. Image side is variable:
+   data-image="right" (default) or data-image="left". */
+
 .split-section {
-  min-height: 90vh;
-  padding-block: var(--space-m-l);
+  border-top: 1px solid var(--color-text);
 }
 
 .split-section__inner {
   display: grid;
+  min-height: 90vh;
 }
 
 .split-section__content {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: var(--space-l);
-  padding-inline-start: var(--space-xs);
-  padding-inline-end: var(--space-l-xl);
   max-width: var(--measure-small);
+  padding: var(--space-l) var(--space-s-m);
 }
 
 .split-section__heading {
@@ -29,21 +31,8 @@
   --stack-gap: var(--space-xs);
 }
 
-.split-section__cta {
-  margin-block-start: var(--space-m);
-}
-
-.newsletter-block__fields {
-  display: flex;
-  gap: var(--space-xs);
-}
-
-.newsletter-block__fields .form__input {
-  flex: 1;
-  min-width: 0;
-}
-
 .split-section__image {
+  height: 100%;
   overflow: hidden;
 }
 
@@ -53,32 +42,24 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  clip-path: url(#scallop-mask-rotated);
 }
 
-.split-section__mask {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-@media (width > 48rem) {
+@media (width > 66rem) {
   .split-section__inner {
     grid-template-columns: 1fr 1fr;
   }
 
-  .split-section__content {
-    padding-inline-start: 0;
-  }
-
-  .split-section[data-layout='split'] .split-section__image {
-    min-height: 90vh;
-    padding-block: 10vh;
-    position: sticky;
-    top: 0;
-  }
-
-  .split-section[data-layout='split'][data-image='left'] .split-section__inner > :first-child {
+  /* content is first in the DOM; push it right when image is on the left */
+  .split-section[data-image='left'] .split-section__content {
     order: 1;
+  }
+
+  /* inner gutter faces the image, outer edge stays flush-ish */
+  .split-section[data-image='right'] .split-section__content {
+    padding: var(--space-xl-2xl) var(--space-l-xl) var(--space-xl-2xl);
+  }
+
+  .split-section[data-image='left'] .split-section__content {
+    padding: var(--space-xl-2xl) var(--space-xl-2xl) var(--space-l-xl);
   }
 }

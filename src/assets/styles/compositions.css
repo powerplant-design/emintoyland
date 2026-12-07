@@ -134,16 +134,18 @@
 }
 
 .section {
-  padding-block: var(--section-padding, var(--space-xs-s));
-  margin-block-end: var(--space-2xl-3xl);
+  padding-block-start: var(--section-padding-start, var(--space-xs-s));
+  padding-block-end: var(--section-padding-end, var(--space-l-xl));
 }
 
 .section[data-padding='small'] {
-  --section-padding: var(--space-l-xl);
+  --section-padding-start: var(--space-xs-s);
+  --section-padding-end: var(--space-s-m);
 }
 
 .section[data-padding='large'] {
-  --section-padding: var(--space-2xl-3xl);
+  --section-padding-start: var(--space-l-xl);
+  --section-padding-end: var(--space-2xl-3xl);
 }
 
 .repel {

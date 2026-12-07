@@ -43,6 +43,10 @@ function cleanFieldValue(fieldValue) {
   if (!fieldValue) return fieldValue;
   let val = fieldValue.trim();
   if (val.startsWith("- ")) val = val.slice(2).trim();
+  // Kirby 6 Panel saves may quote list values: - 'file://xyz'
+  if ((val.startsWith("'") && val.endsWith("'")) || (val.startsWith('"') && val.endsWith('"'))) {
+    val = val.slice(1, -1);
+  }
   return val;
 }
 
@@ -62,11 +66,13 @@ async function resolveFileWithMeta(pageQuery, fieldValue, defaultAlt) {
       return f.filename === filename;
     });
     return {
-      url: match ? proxyUrl(match.filename) : rewriteUrl(fieldValue),
+      url: match ? proxyUrl(match.filename) : "",
       alt: match?.alt || defaultAlt || "",
     };
   } catch {
-    return { url: rewriteUrl(fieldValue), alt: defaultAlt || "" };
+    // Never leak the raw field value into markup — it would reach the
+    // image transformer and crash the build. Empty means "no image".
+    return { url: "", alt: defaultAlt || "" };
   }
 }
 
@@ -85,10 +91,20 @@ async function resolveUrl(pageQuery, fieldValue) {
       if (isUuid) return f.uuid === val;
       return f.filename === filename;
     });
-    return match ? proxyUrl(match.filename) : rewriteUrl(fieldValue);
+    return match ? proxyUrl(match.filename) : "";
   } catch {
-    return rewriteUrl(fieldValue);
+    return "";
   }
+}
+
+function cleanQuotes(val) {
+  // Kirby 6 Panel saves may quote values: 'Communication skills'
+  if (typeof val !== "string") return val;
+  const t = val.trim();
+  if (t.length >= 2 && ((t.startsWith("'") && t.endsWith("'")) || (t.startsWith('"') && t.endsWith('"')))) {
+    return t.slice(1, -1);
+  }
+  return t;
 }
 
 function parseStructure(str) {
@@ -106,7 +122,7 @@ function parseStructure(str) {
 
     if ((trimmed === "-" || trimmed.startsWith("- ")) && indent === 0) {
       if (pendingKey && current) {
-        current[pendingKey] = pendingLines.join(" ").replace(/\s+/g, " ").trim();
+        current[pendingKey] = cleanQuotes(pendingLines.join(" ").replace(/\s+/g, " "));
         pendingKey = null; pendingLines = [];
       }
       if (pendingListKey && current) {
@@ -123,7 +139,7 @@ function parseStructure(str) {
     // Handle pending list value (e.g. "- file://xxx" under a key with empty value)
     if (pendingListKey) {
       if (trimmed.startsWith("- ")) {
-        current[pendingListKey] = trimmed.slice(2).trim();
+        current[pendingListKey] = cleanQuotes(trimmed.slice(2));
         pendingListKey = null;
         continue;
       }
@@ -142,7 +158,7 @@ function parseStructure(str) {
     }
 
     if (pendingKey) {
-      current[pendingKey] = pendingLines.join(" ").replace(/\s+/g, " ").trim();
+      current[pendingKey] = cleanQuotes(pendingLines.join(" ").replace(/\s+/g, " "));
       pendingKey = null; pendingLines = [];
     }
 
@@ -155,12 +171,12 @@ function parseStructure(str) {
     } else if (value === "") {
       pendingListKey = key;
     } else {
-      current[key] = value;
+      current[key] = cleanQuotes(value);
     }
   }
 
   if (pendingKey && current) {
-    current[pendingKey] = pendingLines.join(" ").replace(/\s+/g, " ").trim();
+    current[pendingKey] = cleanQuotes(pendingLines.join(" ").replace(/\s+/g, " "));
   }
   if (pendingListKey && current) {
     current[pendingListKey] = "";
@@ -194,6 +210,7 @@ export default async function () {
         title: true, slug: true, uri: true,
         metaDescription: true, text: true, heading: true,
         splashHeading: true, heroHeading: true, heroText: true, heroImage: true,
+        marqueeText: true,
         heroCtaText: true, heroCtaLink: true,
         showcaseHeading: true, showcaseItems: true,
         showcaseCtaText: true, showcaseCtaLink: true,
@@ -204,6 +221,7 @@ export default async function () {
         seoOgTitle: true, seoOgDescription: true, seoOgImage: true,
         seoRobots: true, seoSchema: true,
         aboutIntroHeading: true, aboutIntroText: true, aboutIntroImage: true,
+        aboutBodyHeading: true, aboutBodyText: true, aboutBodyImage: true,
         aboutCredentialsHeading: true, aboutCredentialsItems: true,
         aboutSupervisionHeading: true, aboutSupervisionItems: true,
         aboutSpecialiseHeading: true, aboutSpecialiseItems: true,
@@ -308,6 +326,10 @@ export default async function () {
       if (p.aboutIntroImage) {
         const img = await resolveFileWithMeta(`page("${p.uri}")`, p.aboutIntroImage, p.aboutIntroHeading || p.title);
         updates.aboutIntroImage = img.url;
+      }
+      if (p.aboutBodyImage) {
+        const img = await resolveFileWithMeta(`page("${p.uri}")`, p.aboutBodyImage, p.aboutBodyHeading || p.title);
+        updates.aboutBodyImage = img.url;
       }
       if (p.servicesIntroImage) {
         const img = await resolveFileWithMeta(`page("${p.uri}")`, p.servicesIntroImage, p.servicesIntroHeading || p.title);

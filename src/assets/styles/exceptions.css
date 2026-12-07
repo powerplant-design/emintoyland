@@ -132,7 +132,7 @@ ul, ol {
   min-height: 100vh;
   margin-bottom: calc(100vh - var(--navbar-height) -  1px);
   border-bottom: 1px solid var(--color-border);
-  padding-block-start: calc(var(--navbar-height) + var(--space-xs));
+  padding-block-start: var(--navbar-height);
 }
 
 .navbar--home ~ #main-content .main-content {

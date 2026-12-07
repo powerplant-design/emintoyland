@@ -1,0 +1,42 @@
+/* Horizontal marquee banner — content set in Kirby (home.marqueeText).
+   Two identical groups scroll seamlessly; second group is aria-hidden
+   (duplicated for the loop). Motion respects prefers-reduced-motion. */
+
+.banner {
+  overflow: hidden;
+  border-block: 1px solid var(--color-border);
+  background: var(--color-honeydew);
+  padding-block: var(--space-2xs);
+}
+
+.banner__track {
+  display: flex;
+  width: max-content;
+  animation: banner-marquee 40s linear infinite;
+}
+
+.banner__group {
+  display: flex;
+  flex: none;
+}
+
+.banner__item {
+  padding-inline: var(--space-m);
+  font-family: var(--font-heading-condensed);
+  font-size: var(--step-1);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+@keyframes banner-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner__track {
+    animation: none;
+  }
+}

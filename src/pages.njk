@@ -32,6 +32,8 @@ layout: base.njk
   {% set ctaText = page.heroCtaText %}
   {% set ctaLink = page.heroCtaLink %}
   {% include "components/hero-home.njk" %}
+  {% set marqueeText = page.marqueeText %}
+  {% include "components/marquee.njk" %}
   {% include "components/showcase-cards.njk" %}
   {% set heading = page.aboutHeading %}
   {% set text = page.aboutText %}
@@ -43,7 +45,7 @@ layout: base.njk
   {% include "components/split-section.njk" %}
 
 {% elif page.uri == "work" %}
-  <div class="section wrapper stack flow | text-align-center" style="--stack-horizontal: center;" data-space="xs">
+  <div class="section wrapper stack flow | text-align-center padding-bottom" data-space="s" style="--stack-horizontal: center;">
     <h1>{{ page.heading if page.heading else page.title }}</h1>
     {% if page.text %}
       <p style="font-size: var(--step-0-1); max-width: var(--measure-medium);">{{ page.text }}</p>
@@ -90,7 +92,7 @@ layout: base.njk
   {% include "components/article-detail.njk" %}
 
 {% elif page.uri == "blog" %}
-  <div class="section wrapper stack flow | text-align-center" data-space="xs" style="--stack-horizontal: center;">
+  <div class="section wrapper stack flow | text-align-center padding-bottom" data-space="s" style="--stack-horizontal: center;">
     <h1>{{ page.heading if page.heading else page.title }}</h1>
     {% if page.text %}
       <p style="font-size: var(--step-0-1); max-width: var(--measure-medium);">{{ page.text }}</p>
@@ -139,14 +141,28 @@ layout: base.njk
     {% set body = page.aboutIntroText %}
     {% set imageSrc = page.aboutIntroImage %}
     {% set imageAlt = page.aboutIntroHeading %}
+    {% set imageSide = "right" %}
     {% set loading = "eager" %}
     {% set ctaText = "" %}
     {% set ctaLink = "" %}
     {% include "components/hero-home.njk" %}
   {% endif %}
 
+  {% if page.aboutBodyText or page.aboutBodyImage %}
+    {% set title = "" %}
+    {% set heroTagline = page.aboutBodyHeading %}
+    {% set body = page.aboutBodyText %}
+    {% set imageSrc = page.aboutBodyImage %}
+    {% set imageAlt = "Emma Hewitt-Johnson" %}
+    {% set imageSide = "left" %}
+    {% set ctaText = "" %}
+    {% set ctaLink = "" %}
+    {% include "components/hero-home.njk" %}
+  {% endif %}
+
+  <div class="bg-pizzaz">
   {% if page.aboutCredentialsItems or page.aboutCredentialsHeading %}
-    <section class="section">
+    <section class="section" data-padding="large">
       <div class="wrapper flow">
         {% if page.aboutCredentialsHeading %}
           <h2>{{ page.aboutCredentialsHeading }}</h2>
@@ -175,7 +191,7 @@ layout: base.njk
   {% endif %}
 
   {% if page.aboutSupervisionItems or page.aboutSupervisionHeading %}
-    <section class="section">
+    <section class="section" data-padding="large">
       <div class="wrapper flow">
         {% if page.aboutSupervisionHeading %}
           <h2>{{ page.aboutSupervisionHeading }}</h2>
@@ -197,12 +213,13 @@ layout: base.njk
       </div>
     </section>
   {% endif %}
+  </div>
 
   {% if page.aboutSpecialiseItems or page.aboutSpecialiseHeading %}
-    <section class="section specialise">
+    <section class="section specialise bg-honeydew" data-padding="large">
       <div class="wrapper flow">
         {% if page.aboutSpecialiseHeading %}
-          <h2>{{ page.aboutSpecialiseHeading }}</h2>
+          <h2 class="color-pink">{{ page.aboutSpecialiseHeading }}</h2>
         {% endif %}
         {% for item in page.aboutSpecialiseItems %}
           <p class="specialise__item" data-reveal>{{ item }}</p>
@@ -284,7 +301,9 @@ layout: base.njk
   {% endif %}
 
   {% if page.servicesWritingHeading or page.servicesWritingText or page.servicesWritingRates %}
-    <section class="section wrapper flow | text-align-center" data-space="xs">
+    <section class="section | text-align-center bg-pink" data-space="xs" data-padding="large">
+      <div class="wrapper flow" data-space="s">
+
       {% if page.servicesWritingHeading %}
         <h2>{{ page.servicesWritingHeading }}</h2>
       {% endif %}
@@ -306,6 +325,7 @@ layout: base.njk
           <p class="services__rates-note">{{ page.servicesWritingRatesNote }}</p>
         {% endif %}
       {% endif %}
+      </div>
     </section>
   {% endif %}
 
@@ -323,15 +343,14 @@ layout: base.njk
     {% if page.servicesPodcastText %}
       {% set heroBody = heroBody + page.servicesPodcastText %}
     {% endif %}
-    {% set title = "" %}
-    {% set body = heroBody %}
+    {% set heading = "" %}
+    {% set text = heroBody %}
     {% set imageSrc = page.servicesExpertPodcastImage %}
     {% set imageAlt = page.servicesExpertHeading if page.servicesExpertHeading else page.servicesPodcastHeading %}
-    {% set loading = "lazy" %}
-    {% set imageSide = "right" %}
+    {% set imageSide = "left" %}
     {% set ctaText = page.servicesPodcastCtaText %}
     {% set ctaLink = page.servicesPodcastCtaLink %}
-    {% include "components/hero-home.njk" %}
+    {% include "components/split-section.njk" %}
   {% endif %}
 
 {% else %}

@@ -11,6 +11,10 @@
   font-size: var(--step-0);
 }
 
+.text-step-0-1 {
+    font-size: var(--step-0-1);
+}
+
 .text-step-1 {
   font-size: var(--step-1);
 }
@@ -202,7 +206,7 @@
 }
 
 .bg-light {
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-light);
 }
 
 .bg-alt {
@@ -214,7 +218,7 @@
 }
 
 .bg-pink {
-  background: linear-gradient(169deg, var(--color-pink-light), var(--color-pink-light), var(--color-pink-light), var(--color-pink));
+  background: linear-gradient(175deg, var(--color-bg-light), var(--color-pink-light), var(--color-pink-light), var(--color-pink-light));
 }
 
 .bg-honeydew {
@@ -226,11 +230,16 @@
 }
 
 .bg-seafoam {
-  background: linear-gradient(169deg, var(--color-seafoam-light), var(--color-seafoam-light), var(--color-seafoam-light), var(--color-seafoam));
+  background: linear-gradient(169deg, var(--color-grey-light),var(--color-grey-light), var(--color-seafoam-light), var(--color-seafoam-light), var(--color-seafoam-light));
 }
 
 .bg-pizzaz {
-  background: linear-gradient(169deg, var(--color-pizzaz-light), var(--color-pizzaz-light), var(--color-pizzaz));
+  /* background-image: linear-gradient(0deg, var(--color-pizzaz-light) 42%, var(--color-light-grey) 100%, var(--color-light-grey)); */
+  background: linear-gradient(180deg, var(--color-bg), var(--color-pizzaz-light), var(--color-pizzaz-light));
+}
+
+.padding-bottom {
+  padding-block-end: var(--space-2xl);
 }
 
 /* Media utilities */

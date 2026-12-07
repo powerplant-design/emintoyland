@@ -113,14 +113,18 @@
   {% include "components/navbar.njk" %}
   <main id="main-content">
     <div class="main-content
-      {% if page.uri == 'about' %} bg-pizzaz
-      {% elif page.uri == 'services' %} bg-pink
-      {% elif page.uri == 'work' %} bg-honeydew
-      {% elif page.uri == 'blog' %} bg-sploosh
+      {% if page.uri == 'about' %}
+      {% elif page.uri == 'services' %}
+      {% elif page.uri == 'work' %} 
+      {% elif page.uri == 'blog' %} 
       {% elif page.uri == 'contact' %} bg-seafoam
       {% elif page.uri == 'thanks' %} bg-seafoam
       {% endif %}">
       {{ content | safe }}
+      {% if page.marqueeText and page.uri != "home" %}
+        {% set marqueeText = page.marqueeText %}
+        {% include "components/marquee.njk" %}
+      {% endif %}
       {% if page.uri != "contact" and page.uri != "work" and page.uri != "blog" and page.uri != "services" %}
         {% include "components/newsletter-block.njk" %}
       {% endif %}

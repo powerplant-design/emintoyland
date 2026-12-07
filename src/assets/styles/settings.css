@@ -62,13 +62,13 @@ html {
   --step--2: clamp(0.6944rem, 0.6907rem + 0.0164vw, 0.7035rem);
   --step--1: clamp(0.8333rem, 0.7906rem + 0.1898vw, 0.9377rem);
   --step-0: clamp(1rem, 0.8977rem + 0.4545vw, 1.25rem);
-  --step-1: clamp(1.2rem, 1.0093rem + 0.8477vw, 1.6663rem);
-  --step-2: clamp(1.44rem, 1.1205rem + 1.4202vw, 2.2211rem);
-  --step-3: clamp(1.728rem, 1.2237rem + 2.2413vw, 2.9607rem);
-  --step-4: clamp(2.0736rem, 1.3073rem + 3.4056vw, 3.9467rem);
-  --step-5: clamp(2.4883rem, 1.3541rem + 5.0411vw, 5.2609rem);
-  --step-6: clamp(3.3178rem, 1.8056rem + 6.721vw, 7.0145rem);
-  --step-0-1: clamp(1rem, 0.7274rem + 1.2114vw, 1.6663rem);
+  --step-1: clamp(1.2rem, 1.0773rem + 0.5455vw, 1.5rem);
+  --step-2: clamp(1.44rem, 1.2927rem + 0.6545vw, 1.8rem);
+  --step-3: clamp(1.728rem, 1.5513rem + 0.7855vw, 2.16rem);
+  --step-4: clamp(2.0736rem, 1.6334rem + 1.957vw, 3.15rem);
+  --step-5: clamp(2.4883rem, 1.7879rem + 3.1122vw, 4.2rem);
+  --step-6: clamp(3.3178rem, 2.5478rem + 3.4222vw, 5.2rem);
+  --step-0-1: clamp(1rem, 0.7954rem + 0.9091vw, 1.5rem);
 
   /* Utopia fluid space scale */
   --space-3xs: clamp(0.25rem, 0.2361rem + 0.0694vw, 0.3125rem);
@@ -92,11 +92,12 @@ html {
   --space-2xl-3xl: clamp(4rem, 3.5556rem + 2.2222vw, 6.25rem);
 
   /* Colors */
+  --color-grey-light: #EEEEEE;
   --color-pink: #FC47B3;
   --color-pink-light: #FFDFF1;
   --color-pink-bg: #fdf2f8;
   --color-pizzaz-light: #E4CFFC;
-  --color-pizzaz: #8b5cf6;
+  --color-pizzaz: #bc82ff;
   --color-honeydew-light: #F4F2D0;
   --color-honeydew: #E3FD88;
   --color-seafoam-light: #D5FCEB;
@@ -152,6 +153,6 @@ html {
   /* Max widths */
   --measure-small: 46rem;
   --measure-medium: 56rem;
-  --measure-large: 78rem;
-  --measure-wide: 80rem;
+  --measure-large: 86rem;
+  --measure-wide: 88rem;
 }

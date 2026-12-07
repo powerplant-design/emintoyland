@@ -1,34 +1,34 @@
+/* Hero — outer .hero is the colorable block (set --hero-bg on it or a
+   bg-* utility class); .hero__inner holds the split grid (image/content
+   columns). Image side is variable: data-image="left" (default) or
+   data-image="right". */
+
 .hero {
+  background: var(--hero-bg, transparent);
+}
+
+.hero__inner {
   display: grid;
-  min-height: 80vh;
-  /* padding-block: var(--space-xs-s); */
-  padding-inline: var(--space-xs-s);
+  min-height: calc(100vh - var(--navbar-height));
+  /* padding-inline: var(--space-xs-s); */
 }
 
 .hero__image {
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero__image picture,
 .hero__image img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(90svh - var(--navbar-height));
   display: block;
-  clip-path: url(#scallop-mask);
-}
-
-.hero__frame {
-  position: absolute;
-  width: 0;
-  height: 0;
 }
 
 .hero__content {
-  background-color: var(--color-bg-light);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-m-l);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -46,7 +46,6 @@
 }
 
 .hero__text {
-  font-size: var(--step-0-1);
   line-height: var(--leading-relaxed);
   color: var(--color-text);
 }
@@ -56,30 +55,31 @@
 }
 
 @media (width > 66rem) {
-  .hero {
+  .hero__inner {
+    gap: var(--space-m-l);
     padding-inline: var(--space-xl-2xl);
-    gap: var(--space-xs-s);
   }
 
-  .hero[data-layout='split'] {
-    grid-template-columns: 1fr 1.5fr;
+  .hero[data-layout='split'] .hero__inner {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .hero[data-layout='split'][data-image='right'] {
-    grid-template-columns: 1.5fr 1fr;
+  .hero[data-layout='split'][data-image='right'] .hero__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* image hugs the outer edge of its side: flush left when on the left,
+     flush right when on the right */
+  .hero[data-layout='split'] .hero__image {
+    justify-content: flex-start;
   }
 
   .hero[data-layout='split'][data-image='right'] .hero__image {
     order: 1;
+    justify-content: flex-end;
   }
 
-  .hero[data-layout='split'] .hero__image {
-    height: 85vh;
-    position: sticky;
-    top: calc(var(--navbar-height) + var(--space-l));
-  }
-
-  .hero__content {
-    padding: var(--space-2xl) var(--space-2xl) var(--space-2xl) var(--space-l-xl);
-  }
+  /* .hero__content {
+    padding-inline-end: var(--space-l);
+  } */
 }

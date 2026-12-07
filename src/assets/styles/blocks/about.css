@@ -41,8 +41,8 @@
   opacity: 0;
   transform: translateY(2rem);
   transition: opacity 0.6s ease, transform 0.6s ease;
-  padding-top: var(--space-l);
-  border-top: 10px dotted var(--color-bg);
+  padding-bottom: var(--space-l);
+  border-bottom: 4px dotted var(--color-pink);
 }
 
 .specialise__item.is-visible {

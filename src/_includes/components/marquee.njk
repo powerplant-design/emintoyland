@@ -1,0 +1,11 @@
+<aside class="banner" aria-label="{{ marqueeText }}">
+  <div class="banner__track">
+    {% for i in range(2) %}
+      <div class="banner__group" {% if i == 0 %}aria-hidden="true"{% endif %}>
+        {% for j in range(8) %}
+          <span class="banner__item">{{ marqueeText }}</span>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</aside>
