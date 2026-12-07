@@ -109,7 +109,7 @@
   </script>
   {% endif %}
 </head>
-<body>
+<body data-page="{{ page.uri or 'home' }}">
   {% include "components/navbar.njk" %}
   <main id="main-content">
     <div class="main-content
@@ -117,11 +117,11 @@
       {% elif page.uri == 'services' %}
       {% elif page.uri == 'work' %} 
       {% elif page.uri == 'blog' %} 
-      {% elif page.uri == 'contact' %} bg-seafoam
-      {% elif page.uri == 'thanks' %} bg-seafoam
+      {% elif page.uri == 'contact' %} bg-honeydew
+      {% elif page.uri == 'thanks' %} bg-honeydew
       {% endif %}">
       {{ content | safe }}
-      {% if page.marqueeText and page.uri != "home" %}
+      {% if page.marqueeText %}
         {% set marqueeText = page.marqueeText %}
         {% include "components/marquee.njk" %}
       {% endif %}

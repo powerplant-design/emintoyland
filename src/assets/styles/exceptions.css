@@ -1,5 +1,6 @@
 /* Heading exceptions */
 h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-light);
   line-height: var(--leading-tight);
   font-weight: var(--weight-bold);
   letter-spacing: -0.05em;

@@ -218,11 +218,11 @@
 }
 
 .bg-pink {
-  background: linear-gradient(175deg, var(--color-bg-light), var(--color-pink-light), var(--color-pink-light), var(--color-pink-light));
+  background: linear-gradient(175deg, var(--color-bg), var(--color-pink-light), var(--color-pink-light), var(--color-pink-light));
 }
 
 .bg-honeydew {
-  background: linear-gradient(169deg, var(--color-honeydew-light), var(--color-honeydew-light), var(--color-honeydew));
+  background: linear-gradient(180deg, var(--color-bg-light), var(--color-bg-light), var(--color-honeydew-light), var(--color-honeydew-light), var(--color-honeydew));
 }
 
 .bg-sploosh {
@@ -234,8 +234,8 @@
 }
 
 .bg-pizzaz {
-  /* background-image: linear-gradient(0deg, var(--color-pizzaz-light) 42%, var(--color-light-grey) 100%, var(--color-light-grey)); */
-  background: linear-gradient(180deg, var(--color-bg), var(--color-pizzaz-light), var(--color-pizzaz-light));
+  
+  background: linear-gradient(-180deg, var(--color-bg), var(--color-pizzaz-light), var(--color-pizzaz-light));
 }
 
 .padding-bottom {

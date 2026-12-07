@@ -1,0 +1,40 @@
+/* Page-scoped styles — variations that apply only on specific pages.
+   Hook: body[data-page="<uri>"] (set in base.njk from the page uri,
+   "home" for the root page).
+
+   Usage examples:
+     body[data-page='home'] .hero__text   { ... }   — homepage only
+     body[data-page='work'] .card         { ... }   — work page only
+     body[data-page^='blog'] .article-detail { ... } — blog + posts
+
+   Keep block CSS in blocks/*.css generic; page one-offs live here so
+   shared components stay predictable on every other page. */
+
+/* Homepage hero — lead text steps up a size on the homepage only */
+body[data-page='home'] {
+  .hero {
+    background-image: radial-gradient(var(--color-bg), var(--color-bg-light));
+  }
+
+  .hero__text {
+      font-size: var(--step-0-1);
+  }
+
+  /* Logo + nav pills slide down from above the screen once the splash
+     has scrolled up to the navbar-height line (see navbar.js). Hidden
+     state: translated up by the navbar's own height. Desktop inline
+     menu only — the mobile overlay menu must stay reachable. */
+  @media (width > 62rem) {
+    .navbar__logo,
+    .navbar__menu {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+    }
+
+    .navbar:not(.scrolled) .navbar__logo,
+    .navbar:not(.scrolled) .navbar__menu {
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(calc(var(--navbar-height) * -1));
+    }
+  }
+}

@@ -39,12 +39,6 @@
 
 }
 
-.hero__heading {
-  /* font-family: var(--font-heading); */
-  font-size: var(--step-5);
-  color: var(--color-text);
-}
-
 .hero__text {
   line-height: var(--leading-relaxed);
   color: var(--color-text);

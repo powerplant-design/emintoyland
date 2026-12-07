@@ -1,5 +1,5 @@
 var _navbarInitialized = false;
-var _navbarObserver = null;
+var _navbarScrollHandler = null;
 
 function initNavbar() {
   var navbar = document.querySelector('.navbar');
@@ -8,21 +8,25 @@ function initNavbar() {
 
   if (!toggle || !navbar) return;
 
-  // Reconnect observer for current page's hero-splash
-  if (_navbarObserver) {
-    _navbarObserver.disconnect();
-    _navbarObserver = null;
+  // Detach any previous splash-scroll handler
+  if (_navbarScrollHandler) {
+    window.removeEventListener('scroll', _navbarScrollHandler);
+    _navbarScrollHandler = null;
   }
 
   var heroSplash = document.querySelector('.hero-splash');
 
   if (heroSplash) {
-    _navbarObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        navbar.classList.toggle('scrolled', !entry.isIntersecting);
-      });
-    });
-    _navbarObserver.observe(heroSplash);
+    // Homepage reveal: the nav appears once the splash has scrolled up
+    // so that only the navbar's height of it remains visible — the
+    // slide-down finishes right as the splash leaves the viewport.
+    var navHeight = navbar.offsetHeight;
+    _navbarScrollHandler = function() {
+      var rect = heroSplash.getBoundingClientRect();
+      navbar.classList.toggle('scrolled', rect.bottom <= navHeight);
+    };
+    window.addEventListener('scroll', _navbarScrollHandler, { passive: true });
+    _navbarScrollHandler();
   }
 
   if (!_navbarInitialized) {

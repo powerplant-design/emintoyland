@@ -55,8 +55,7 @@
 }
 
   /* === TEXT === */
-  --color-text: #3D1A2B;            /* dark pink-brown */
-  --color-text-dimmed: #9A6B7F;     /* muted pink */
+  --color-text: #6D412A;            /* deep brown (matches site) */
   --color-text-dimmed: #C0809E;    /* was --color-text-light (removed in v6) */
   --color-black: #3D1A2B;
   --color-white: #FFFFFF;

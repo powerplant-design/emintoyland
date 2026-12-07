@@ -113,10 +113,10 @@
   font-size: var(--step--1);
   font-weight: var(--weight-bold);
   padding: 0.625rem 1.5rem;
-  border: 1px solid var(--color-pink);
+  border: 1px solid var(--color-text-light);
   border-radius: 50px;
-  background-color: var(--color-pink);
-  color: var(--white);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
   text-decoration: none;
   text-transform: uppercase;
   transition: color 0.3s, border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
@@ -129,11 +129,13 @@
   color: var(--link-hover-text, var(--black));
 }
 
-/* .navbar__link[aria-current='page'] {
-  font-weight: var(--weight-bold);
-  pointer-events: none;
-  cursor: default;
-} */
+/* Selected page link shows its hover state */
+.navbar__link[aria-current='page'] {
+  border-color: var(--link-hover, var(--color-honeydew));
+  background-color: var(--link-hover, var(--color-honeydew));
+  box-shadow: 1px 1px 20px 4px var(--link-hover, var(--color-honeydew));
+  color: var(--link-hover-text, var(--black));
+}
 
 @media (width <= 62rem) {
   .navbar {

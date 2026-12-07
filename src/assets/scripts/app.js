@@ -6,11 +6,11 @@ import { initLenis } from "./lenis.js";
 function updateNavActive() {
   var path = window.location.pathname;
   var pathSegments = path.split('/').filter(Boolean);
-  document.querySelectorAll('.navbar__link').forEach(function(link) {
+  document.querySelectorAll('.navbar__link, .footer__nav a').forEach(function(link) {
     var href = link.getAttribute('href');
     var hrefSegments = href.split('/').filter(Boolean);
     var match = path === href || (hrefSegments.length && pathSegments.length && hrefSegments[0] === pathSegments[0]);
-    link.toggleAttribute('aria-current', match);
+    link.setAttribute('aria-current', match ? 'page' : 'false');
   });
 }
 

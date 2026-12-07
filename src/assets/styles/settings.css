@@ -107,11 +107,11 @@ html {
   --color-dark: #1a1a2e;
   --color-light: #ffffff;
   --color-text: #2D051A;
-  --color-text-light: #490629;
+  --color-text-light: #6D412A;
   --color-bg: #EEEEEE;
   --color-bg-light: #FFFFFF;
   --color-bg-alt: #fdf2f8;
-  --color-border: #2D051A;
+  --color-border: #6D412A;
   --color-black: #2D051A;
   --color-success: #10b981;
   --color-error: #ef4444;
@@ -152,7 +152,7 @@ html {
 
   /* Max widths */
   --measure-small: 46rem;
-  --measure-medium: 56rem;
+  --measure-medium: 58rem;
   --measure-large: 86rem;
   --measure-wide: 88rem;
 }

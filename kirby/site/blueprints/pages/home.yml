@@ -5,10 +5,6 @@ tabs:
     columns:
       - width: 1/1
         fields:
-          splashHeading:
-            label: Splash Heading
-            type: text
-            help: H1 heading in the hero splash section
           heroHeading:
             label: Hero Heading
             type: text

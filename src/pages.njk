@@ -23,8 +23,7 @@ layout: base.njk
 
 {% elif page.uri == "home" %}
   {% include "components/hero-splash.njk" %}
-  {% set title = "" %}
-  {% set heroTagline = page.heroHeading %}
+  {% set title = page.heroHeading %}
   {% set body = page.heroText %}
   {% set imageSrc = page.heroImage %}
   {% set imageAlt = page.heroImageAlt %}
@@ -32,8 +31,6 @@ layout: base.njk
   {% set ctaText = page.heroCtaText %}
   {% set ctaLink = page.heroCtaLink %}
   {% include "components/hero-home.njk" %}
-  {% set marqueeText = page.marqueeText %}
-  {% include "components/marquee.njk" %}
   {% include "components/showcase-cards.njk" %}
   {% set heading = page.aboutHeading %}
   {% set text = page.aboutText %}
@@ -165,7 +162,7 @@ layout: base.njk
     <section class="section" data-padding="large">
       <div class="wrapper flow">
         {% if page.aboutCredentialsHeading %}
-          <h2>{{ page.aboutCredentialsHeading }}</h2>
+          <h2 class="center" data-align="text">{{ page.aboutCredentialsHeading }}</h2>
         {% endif %}
         <div class="grid" data-layout="2col">
           {% for item in page.aboutCredentialsItems %}
@@ -194,7 +191,7 @@ layout: base.njk
     <section class="section" data-padding="large">
       <div class="wrapper flow">
         {% if page.aboutSupervisionHeading %}
-          <h2>{{ page.aboutSupervisionHeading }}</h2>
+          <h2 class="center" data-align="text">{{ page.aboutSupervisionHeading }}</h2>
         {% endif %}
         <div class="grid" data-layout="2col">
           {% for item in page.aboutSupervisionItems %}

@@ -34,8 +34,8 @@
 
 .specialise__item {
   font-family: var(--font-heading-condensed);
+  color: var(--color-text-light);
   font-size: var(--step-5);
-  /* font-weight: 900; */
   letter-spacing: -0.05em;
   line-height: var(--leading-tight);
   opacity: 0;
