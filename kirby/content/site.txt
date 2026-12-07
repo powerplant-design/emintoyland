@@ -54,4 +54,4 @@ Newslettertext: My newsletter includes my latest blog posts, exclusive content, 
 
 ----
 
-Newsletterimage: - file://xdidabizrx44g56a
+Newsletterimage: - eit-about.jpg

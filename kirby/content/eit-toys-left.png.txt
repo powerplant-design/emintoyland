@@ -1,5 +1,8 @@
-Template: image
+Template:
+
+image
+Uuid: o2mosfpmrseb7dfy
 
 ----
 
-Uuid: o2mosfpmrseb7dfy
+Uuid: 9gdvwsfw30rkdhad

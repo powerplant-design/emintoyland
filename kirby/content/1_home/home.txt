@@ -6,11 +6,17 @@ Splashheading: Certified Sexologist Emma Hewitt-Johnson
 
 ----
 
-Heroimage: - file://ds6fcircyfxatcai
+Heroheading: Certified Sexologist Emma Hewitt-Johnson
+
+----
+
+Heroimage: - 'file://faufvo0ph0ia0naw'
 
 ----
 
 Herotext:
+
+Kia ora queens!
 
 I'm a Sexologist, Certified Sex Educator, writer, podcaster, video host and sex toy expert. I create fun, kink-aware and queer-friendly sex education content.
 
@@ -26,15 +32,19 @@ Heroctalink: /about
 
 ----
 
+Marqueetext: 💦 💦 💦 Live, laugh, lube!  💦 💦 💦
+
+----
+
 Showcaseheading: I create sex-positive content
 
 ----
 
 Showcaseitems:
 
-- page://4yf0b5seer5j88zd
-- page://h01ry4j1coge4png
-- page://n0qztxccnvhpxwk5
+- 'page://4yf0b5seer5j88zd'
+- 'page://h01ry4j1coge4png'
+- 'page://n0qztxccnvhpxwk5'
 
 ----
 
@@ -46,7 +56,7 @@ Showcasectalink:
 
 ----
 
-Aboutheading: I am a sex nerd
+Aboutheading: I'm a sex nerd
 
 ----
 
@@ -58,11 +68,11 @@ I am kink-aware, queer-friendly and a total nerd when it comes to sex. If there 
 
 ----
 
-Aboutimage: - file://y97itai7k0a1wlns
+Aboutimage: - 'file://xdidabizrx44g56a'
 
 ----
 
-Aboutctatext: Get to know me
+Aboutctatext: Get to know me better
 
 ----
 
@@ -95,10 +105,6 @@ Seorobots:
 ----
 
 Seoschema: 
-
-----
-
-Heroheading: Kia ora queens!
 
 ----
 

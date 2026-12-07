@@ -1,0 +1,53 @@
+Title: Test 2
+
+----
+
+Publisheddate: 2026-05-25
+
+----
+
+Featuredimage: - 'file://nougawtb9b1fza5g'
+
+----
+
+Excerpt: Excerpt
+
+----
+
+Tags: New
+
+----
+
+Body: 
+
+----
+
+Seotitle: 
+
+----
+
+Seodescription: 
+
+----
+
+Seoogtitle: 
+
+----
+
+Seoogdescription: 
+
+----
+
+Seoogimage: 
+
+----
+
+Seorobots: 
+
+----
+
+Seoschema: 
+
+----
+
+Uuid: 30u0rmi0cjwufovd

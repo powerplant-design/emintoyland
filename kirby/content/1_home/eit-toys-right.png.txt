@@ -1,8 +1,8 @@
 Template:
 
 image
-Uuid: ksbzwwadg3ak4am8
+Uuid: cgjpycl4xkz3ejar
 
 ----
 
-Uuid: fw4mvcvui71vm483
+Uuid: d7vkbvwnpnfmlu8e

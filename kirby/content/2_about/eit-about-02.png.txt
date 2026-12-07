@@ -1,8 +1,8 @@
 Template:
 
 image
-Uuid: f08c3d965908499f
+Uuid: xnjb8burvg5v6not
 
 ----
 
-Uuid: lfojtdtqf72bz4zn
+Uuid: wpkinoemapxticpd

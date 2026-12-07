@@ -1,21 +1,8 @@
-Alt: Em on stage on the Mic
+Alt:
 
-----
-
-Credit: Dinosaur Toast
-
-----
-
-Caption: 
-
-----
-
-Sort: 1
-
-----
-
+Em on stage on the Mic
 Uuid: ds6fcircyfxatcai
 
 ----
 
-Template: image
+Uuid: cv7ond1jvlmgof86

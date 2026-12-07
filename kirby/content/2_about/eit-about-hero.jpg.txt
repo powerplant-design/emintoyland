@@ -1,21 +1,8 @@
-Alt: Em on the phone
+Alt:
 
-----
-
-Credit: Dinosaur Toast
-
-----
-
-Caption: 
-
-----
-
-Sort: 1
-
-----
-
+Em on the phone
 Uuid: gbc86kt0rirknxtq
 
 ----
 
-Template: image
+Uuid: ecmooflviymzovjx

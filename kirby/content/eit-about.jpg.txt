@@ -1,21 +1,5 @@
-Alt: 
+Alt: Uuid: xdidabizrx44g56a
 
 ----
 
-Caption: 
-
-----
-
-Credit: 
-
-----
-
-Sort: 1
-
-----
-
-Uuid: xdidabizrx44g56a
-
-----
-
-Template: image
+Uuid: 0876syqrthofdcpq

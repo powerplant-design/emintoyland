@@ -1,0 +1,53 @@
+Title: Coming soon!
+
+----
+
+Publisheddate: 2026-06-02
+
+----
+
+Featuredimage: - eit-home-hero.jpg
+
+----
+
+Excerpt: Soon you'll find my regular writings here.
+
+----
+
+Tags: 
+
+----
+
+Body: 
+
+----
+
+Seotitle: 
+
+----
+
+Seodescription: 
+
+----
+
+Seoogtitle: 
+
+----
+
+Seoogdescription: 
+
+----
+
+Seoogimage: 
+
+----
+
+Seorobots: 
+
+----
+
+Seoschema: 
+
+----
+
+Uuid: ihmtmbhf9maoxqaq

@@ -1,8 +1,8 @@
 Template:
 
 image
-Uuid: gszjecfwoi0b06rl
+Uuid: ruphhmdnhxqvd840
 
 ----
 
-Uuid: ruphhmdnhxqvd840
+Uuid: 1wgglyp1mkww3wtl
