@@ -332,6 +332,12 @@ export default async function () {
       const ref = cleanFieldValue(item.publication || "");
       item.publication = pubByUuid[ref] || null;
     }
+  } else {
+    // No publications collection — never leave raw page refs on work
+    // items (they'd render as broken "Featured in" links)
+    for (const item of workItems) {
+      item.publication = null;
+    }
   }
 
   // Resolve page images with alt text
