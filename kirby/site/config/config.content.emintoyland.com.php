@@ -18,7 +18,8 @@ return [
 
     'panel' => [
         'theme' => 'light',
-        'css' => 'assets/css/panel.css'
+        'css' => 'assets/css/panel.css',
+        'install' => true
     ],
 
     'content' => [
