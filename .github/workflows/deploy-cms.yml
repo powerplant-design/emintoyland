@@ -1,0 +1,38 @@
+name: CMS Deployment
+
+# Deploys the Kirby CMS code (kirby/ folder, EXCLUDING content/,
+# site/accounts/, site/cache/ and media/ — those live on the server)
+# to MyHost whenever main is updated.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'kirby/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: FTP Deployment
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.3
+        with:
+          server: ${{ secrets.FTP_SERVER_PRODUCTION }}
+          username: ${{ secrets.FTP_USER_PRODUCTION }}
+          password: ${{ secrets.FTP_PASSWORD_PRODUCTION }}
+          protocol: ftps
+          local-dir: kirby/
+          server-dir: content.emintoyland.com/
+          exclude: |
+            **/.git*
+            **/.github*
+            **/content/**
+            **/site/accounts/**
+            **/site/cache/**
+            **/media/**
+          dangerous-clean-dir: false
