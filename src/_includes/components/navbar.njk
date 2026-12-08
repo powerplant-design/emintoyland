@@ -25,7 +25,9 @@
               {% if currentUri == linkSlug or (link.href != '/' and linkSlug and currentUri and linkSlug in currentUri) %}
                 aria-current="page"
               {% endif %}>
-              {{ link.label }}
+              <span class="button__inner">
+                <span class="button__label" data-label="{{ link.label }}"><span class="button__text">{{ link.label }}</span></span>
+              </span>
             </a>
           </li>
         {% endfor %}

@@ -30,9 +30,16 @@
 
 .specialise {
   text-align: start;
+  padding-block: var(--space-3xl);
+}
+
+.specialise__heading {
+  /* font-size: var(--step-3); */
+  margin-bottom: var(--space-2xl);
 }
 
 .specialise__item {
+  position: relative;
   font-family: var(--font-heading-condensed);
   color: var(--color-text-light);
   font-size: var(--step-5);
@@ -43,6 +50,16 @@
   transition: opacity 0.6s ease, transform 0.6s ease;
   padding-bottom: var(--space-l);
   border-bottom: 4px dotted var(--color-pink);
+}
+
+/* Heart icon — sits under the item's end, rotated like the live site */
+.specialise__icon {
+  display: block;
+  position: absolute;
+  inset: auto 0 -1rem auto;
+  width: 30px;
+  transform: rotate(45deg);
+  transition: opacity 0.2s;
 }
 
 .specialise__item.is-visible {

@@ -222,7 +222,7 @@
 }
 
 .bg-honeydew {
-  background: linear-gradient(0deg, var(--color-bg-light), var(--color-bg-light), var(--color-honeydew-light), var(--color-honeydew-light), var(--color-honeydew));
+  background: linear-gradient(0deg, var(--color-bg), var(--color-bg), var(--color-honeydew-light), var(--color-honeydew-light), var(--color-honeydew));
 }
 
 .bg-honeydew-reverse {

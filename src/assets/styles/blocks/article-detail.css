@@ -77,3 +77,29 @@
     align-self: start;
   }
 }
+
+/* Linked publication — pink logo, full width of the sidebar, links to
+   the publication's website. Text fallback if no logo uploaded yet. */
+.article-detail__publication {
+  display: block;
+  margin-block-end: var(--space-m);
+}
+
+.article-detail__publication img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article-detail__publication span {
+  font-family: var(--font-heading-condensed);
+  font-size: var(--step-1);
+  text-transform: uppercase;
+  color: var(--color-pink);
+}
+
+/* Prev / next article navigation — full titles as secondary buttons */
+.article-detail__pagination {
+  padding-block-start: var(--space-m);
+  border-top: 1px solid var(--color-border);
+}

@@ -20,7 +20,11 @@
     {% if kirby.settings.nav %}
       <nav class="footer__nav" aria-label="Secondary navigation">
         {% for link in kirby.settings.nav %}
-          <a href="{{ link.href }}" class="button button-secondary button-small">{{ link.label }}</a>
+          <a href="{{ link.href }}" class="button button-secondary button-small">
+            <span class="button__inner">
+              <span class="button__label" data-label="{{ link.label }}"><span class="button__text">{{ link.label }}</span></span>
+            </span>
+          </a>
         {% endfor %}
       </nav>
     {% endif %}

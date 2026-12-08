@@ -443,6 +443,19 @@ export default async function () {
     };
   }
 
+  // Prev/next navigation between sibling items — the feed order is
+  // publishedDate desc, so prev = newer, next = older
+  const linkSiblings = (items) => {
+    items.forEach((item, i) => {
+      const prev = items[i - 1];
+      const next = items[i + 1];
+      if (prev) item.prev = { title: prev.title, slug: prev.slug };
+      if (next) item.next = { title: next.title, slug: next.slug };
+    });
+  };
+  linkSiblings(workItems);
+  linkSiblings(blogPosts);
+
   const siteImages = {
     logo: logo.url,
     logoAlt: logo.alt,
@@ -451,6 +464,9 @@ export default async function () {
     logoFooter: siteFile("eit-logo-shadow.png", "Em in Toyland"),
     toysLeft: siteFile("eit-toys-left.png", ""),
     toysRight: siteFile("eit-toys-right.png", ""),
+    // Decorative heart (lives on the home page; media-proxy resolves it
+    // by filename across all pages)
+    heart: proxyUrl("eit-heart-layerz.png"),
   };
 
   // Normalize modified timestamps to date strings for comparison

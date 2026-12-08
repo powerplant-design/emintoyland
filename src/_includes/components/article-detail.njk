@@ -18,6 +18,19 @@
   </header>
   <div class="article-detail__body wrapper">
     <aside class="article-detail__sidebar">
+      {% if page.publication %}
+        {% set pubLogo = page.publication.logo %}
+        {% if pubLogo and ".svg" in pubLogo %}
+          {% set pubLogo = pubLogo ~ "?fill=FC47B3" %}
+        {% endif %}
+        <a href="{{ page.publication.website }}" class="article-detail__publication" target="_blank" rel="noopener" aria-label="{{ page.publication.title }}">
+          {% if pubLogo %}
+            <img src="{{ pubLogo }}" alt="{{ page.publication.title }}"{% if ".svg" in page.publication.logo or ".gif" in page.publication.logo %} eleventy:ignore{% endif %}>
+          {% else %}
+            <span>{{ page.publication.title }}</span>
+          {% endif %}
+        </a>
+      {% endif %}
       {% if date %}
         <p class="article-detail__date">
           <span class="article-detail__date-label">Published</span>
@@ -30,19 +43,28 @@
           {{ page.modified | formatDate }}
         </p>
       {% endif %}
+      {% from "macros/button.njk" import link as buttonLink %}
       {% if externalLink %}
-        <a href="{{ externalLink }}" class="button button-primary button-small" target="_blank" rel="noopener">{{ externalLinkLabel if externalLinkLabel else "View original" }} ></a>
+        {{ buttonLink(externalLink, externalLinkLabel if externalLinkLabel else "View original", "button-primary", "button-small", 'target="_blank" rel="noopener"') }}
       {% endif %}
-      {% if page.publication %}
-        <p class="article-detail__publication">
-          <span class="article-detail__date-label">Featured in</span>
-          <a href="{{ page.publication.website }}" target="_blank" rel="noopener">{{ page.publication.title }}</a>
-        </p>
-      {% endif %}
-      <a href="{{ backLink }}" class="button button-secondary button-small">{{ backLabel }}</a>
+      {{ buttonLink(backLink, backLabel, "button-secondary", "button-small") }}
     </aside>
     <div class="article-detail__content flow">
       {{ body | safe if rawHtml else (body | markdown | safe) }}
+      {% if page.prev or page.next %}
+        <nav class="article-detail__pagination | repel" aria-label="More articles">
+          {% if page.prev %}
+            {{ buttonLink("/" + page.parentSlug + "/" + page.prev.slug + "/", "Previous", "button-secondary", "button-small", "", 'title="' + page.prev.title + '" aria-label="Previous article: ' + page.prev.title + '"') }}
+          {% else %}
+            <span class="article-detail__pagination-placeholder" aria-hidden="true"></span>
+          {% endif %}
+          {% if page.next %}
+            {{ buttonLink("/" + page.parentSlug + "/" + page.next.slug + "/", "Next", "button-secondary", "button-small", "", 'title="' + page.next.title + '" aria-label="Next article: ' + page.next.title + '"') }}
+          {% else %}
+            <span class="article-detail__pagination-placeholder" aria-hidden="true"></span>
+          {% endif %}
+        </nav>
+      {% endif %}
     </div>
   </div>
 </article>

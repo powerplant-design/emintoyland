@@ -14,7 +14,7 @@ layout: base.njk
   {% set date = page.publishedDate %}
   {% set updated = page.modifiedDate %}
   {% set backLink = "/work/" %}
-  {% set backLabel = "< Back to Work" %}
+  {% set backLabel = "Back to Work" %}
   {% set body = (page.body if page.body else page.text) %}
   {% set externalLink = page.workLink %}
   {% set externalLinkLabel = page.workLinkLabel %}
@@ -66,6 +66,9 @@ layout: base.njk
               {% if item.workImage %}
                 <img src="{{ item.workImage }}" alt="{{ item.workImageAlt if item.workImageAlt else item.title }}" sizes="(min-width: 62rem) 33vw, 100vw">
               {% endif %}
+              {% if item.publishedDate %}
+                <span class="card__date">{{ item.publishedDate | formatDateShort }}</span>
+              {% endif %}
               <span class="card__category">{{ item.workType }}</span>
             </div>
             <div class="card__body">
@@ -84,7 +87,7 @@ layout: base.njk
   {% set date = page.publishedDate %}
   {% set updated = page.modifiedDate %}
   {% set backLink = "/blog/" %}
-  {% set backLabel = "‹ Back to Blog" %}
+  {% set backLabel = "Back to Blog" %}
   {% set body = page.body %}
   {% set rawHtml = true %}
   {% set badges = page.tagArray %}
@@ -112,6 +115,9 @@ layout: base.njk
               {% if item.featuredImage %}
                 <img src="{{ item.featuredImage }}" alt="{{ item.featuredImageAlt if item.featuredImageAlt else item.title }}" sizes="(min-width: 62rem) 33vw, 100vw">
               {% endif %}
+              {% if item.publishedDate %}
+                <span class="card__date">{{ item.publishedDate | formatDateShort }}</span>
+              {% endif %}
               {% if item.tags %}
                 <div class="card__tags">
                   {% for tag in item.tags | split(',') %}
@@ -121,9 +127,6 @@ layout: base.njk
               {% endif %}
             </div>
             <div class="card__body">
-              {% if item.publishedDate %}
-                <span class="card__date">{{ item.publishedDate | formatDateShort }}</span>
-              {% endif %}
               <h2 class="card__title">{{ item.title }}</h2>
               {% if item.excerpt %}
                 <p class="card__excerpt">{{ item.excerpt | striptags | truncate(120) }}</p>
@@ -218,10 +221,10 @@ layout: base.njk
     <section class="section specialise bg-honeydew" data-padding="large">
       <div class="wrapper flow">
         {% if page.aboutSpecialiseHeading %}
-          <h2 class="color-pink">{{ page.aboutSpecialiseHeading }}</h2>
+          <h2 class="specialise__heading | color-pink">{{ page.aboutSpecialiseHeading }}</h2>
         {% endif %}
         {% for item in page.aboutSpecialiseItems %}
-          <p class="specialise__item" data-reveal>{{ item }}</p>
+          <p class="specialise__item" data-reveal>{{ item }}<img src="{{ kirby.settings.siteImages.heart }}" alt="" class="specialise__icon" loading="lazy"></p>
         {% endfor %}
       </div>
     </section>
@@ -242,7 +245,12 @@ layout: base.njk
   <section class="section" style="min-height: 80vh; display: flex; align-items: center;">
     <div class="wrapper flow text-align-center">
       <h1>{{ page.thanksHeading or "Thanks, I'll be in touch shortly!" }}</h1>
-      <a href="/" class="button button-primary">{{ page.thanksCtaText or "Home Again" }}</a>
+      <a href="/" class="button button-primary">
+        <span class="button__inner">
+          {% set thanksLabel = page.thanksCtaText or "Home Again" %}
+          <span class="button__label" data-label="{{ thanksLabel }}"><span class="button__text">{{ thanksLabel }}</span></span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -283,7 +291,11 @@ layout: base.njk
         <label class="form__label" for="message">Message</label>
         <textarea class="form__input form__textarea" name="message" id="message" required></textarea>
       </div>
-      <button class="button button-primary" type="submit">Send</button>
+      <button class="button button-primary" type="submit">
+        <span class="button__inner">
+          <span class="button__label" data-label="Send"><span class="button__text">Send</span></span>
+        </span>
+      </button>
     </form>
   </section>
 

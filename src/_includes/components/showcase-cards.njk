@@ -28,7 +28,9 @@
     {% set ctaLink = page.showcaseCtaLink if page.showcaseCtaLink else "/work/" %}
     <div class="text-align-center">
       <a href="{{ ctaLink }}" class="button button-primary">
-        {{ ctaText }}
+        <span class="button__inner">
+          <span class="button__label" data-label="{{ ctaText }}"><span class="button__text">{{ ctaText }}</span></span>
+        </span>
       </a>
     </div>
   </div>

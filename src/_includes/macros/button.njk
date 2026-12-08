@@ -1,0 +1,7 @@
+{% macro link(href, label, variant="", size="", extra="") %}
+<a href="{{ href }}" class="button{% if variant %} {{ variant }}{% endif %}{% if size %} {{ size }}{% endif %}"{% if extra %} {{ extra | safe }}{% endif %}>
+  <span class="button__inner">
+    <span class="button__label" data-label="{{ label }}"><span class="button__text">{{ label }}</span></span>
+  </span>
+</a>
+{% endmacro %}

@@ -13,8 +13,70 @@
   border: 1px solid transparent;
   border-radius: var(--radius-full);
   cursor: pointer;
+  overflow: hidden;
   transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
   line-height: var(--leading-flat);
+}
+
+/* Rolling label — the button is the mask window; hover/focus rolls the
+   label up and out while an identical copy (read from data-label) rolls
+   in from below. No JS. Motion-reduced users get the static label.
+   Shared by .button and .navbar__link (same label structure). */
+
+.button,
+.navbar__link {
+  overflow: hidden;
+}
+
+.button__inner {
+  display: inline-block;
+}
+
+.button__label {
+  position: relative;
+  display: inline-block;
+  transition: transform var(--button-roll-duration, 350ms) var(--button-roll-ease, ease);
+}
+
+.button__label .button__text,
+.button__label::after {
+  white-space: nowrap;
+}
+
+.button__label::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  top: 250%;
+  white-space: nowrap;
+}
+
+.button:hover .button__label,
+.button:focus-visible .button__label,
+.navbar__link:hover .button__label,
+.navbar__link:focus-visible .button__label {
+  transform: translateY(-250%);
+}
+
+.button:focus-visible,
+.navbar__link:focus-visible {
+  outline: 2px solid var(--color-pink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .navbar__link {
+    overflow: visible;
+  }
+
+  .button__label {
+    transition: none;
+  }
+
+  .button__label::after {
+    content: none;
+  }
 }
 
 .button-primary {
