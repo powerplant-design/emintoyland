@@ -48,6 +48,13 @@ export default function (eleventyConfig) {
     const year = String(d.getFullYear()).slice(-2);
     return `${day} ${month} ${year}`;
   });
+  eleventyConfig.addFilter("formatDateMonth", (value) => {
+    if (!value) return "";
+    const d = typeof value === "number" ? new Date(value * 1000) : new Date(value);
+    if (isNaN(d.getTime())) return value;
+    const month = d.toLocaleDateString("en-NZ", { month: "long" }).toUpperCase();
+    return `${month} ${d.getFullYear()}`;
+  });
   eleventyConfig.addFilter("markdown", (content) => md.render(content || ""));
 
   eleventyConfig.addPassthroughCopy("src/assets/styles");

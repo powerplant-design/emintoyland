@@ -67,7 +67,7 @@ layout: base.njk
                 <img src="{{ item.workImage }}" alt="{{ item.workImageAlt if item.workImageAlt else item.title }}" sizes="(min-width: 62rem) 33vw, 100vw">
               {% endif %}
               {% if item.publishedDate %}
-                <span class="card__date">{{ item.publishedDate | formatDateShort }}</span>
+                <span class="card__date">{{ item.publishedDate | formatDateMonth }}</span>
               {% endif %}
               <span class="card__category">{{ item.workType }}</span>
             </div>
@@ -116,7 +116,7 @@ layout: base.njk
                 <img src="{{ item.featuredImage }}" alt="{{ item.featuredImageAlt if item.featuredImageAlt else item.title }}" sizes="(min-width: 62rem) 33vw, 100vw">
               {% endif %}
               {% if item.publishedDate %}
-                <span class="card__date">{{ item.publishedDate | formatDateShort }}</span>
+                <span class="card__date">{{ item.publishedDate | formatDateMonth }}</span>
               {% endif %}
               {% if item.tags %}
                 <div class="card__tags">

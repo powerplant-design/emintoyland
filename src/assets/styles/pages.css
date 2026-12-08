@@ -15,6 +15,7 @@ body[data-page='home'] {
   .hero {
     background: var(--color-bg-light);
     padding-block-end: 0;
+    padding-block-start: var(--space-3xl);
   }
 
   .hero__text {

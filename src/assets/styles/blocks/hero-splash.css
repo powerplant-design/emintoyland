@@ -99,10 +99,7 @@
 
 @media (width <= 48rem) {
   .hero-splash {
-    aspect-ratio: 1 / 0.6;
-    min-height: 0;
-    border-bottom: none;
-    /* margin-block-end: calc(-1 * var(--space-xl)); */
+    display: none;
   }
 
   .hero-splash__toys {
@@ -114,7 +111,6 @@
   }
 
   .hero-splash__logo img {
-    display: none;
     width: 80vw;
     max-width: 400px;
   }
