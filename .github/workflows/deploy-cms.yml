@@ -27,7 +27,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD_PRODUCTION }}
           protocol: ftps
           local-dir: kirby/
-          server-dir: content.emintoyland.com/
+          server-dir: ./
           exclude: |
             **/.git*
             **/.github*
@@ -35,4 +35,3 @@ jobs:
             **/site/accounts/**
             **/site/cache/**
             **/media/**
-          dangerous-clean-dir: false
