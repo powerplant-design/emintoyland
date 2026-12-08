@@ -6,7 +6,7 @@ Publisheddate: 2026-05-25
 
 ----
 
-Featuredimage: - 'file://nougawtb9b1fza5g'
+Featuredimage: - eit-about.jpg
 
 ----
 

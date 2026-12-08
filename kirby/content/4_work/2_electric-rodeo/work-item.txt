@@ -14,15 +14,15 @@ Publication: - 'page://8qajhtylqydzqyig'
 
 ----
 
-Worklinklabel: Listen now
+Worklinklabel: Listen on Spotify
 
 ----
 
-Workimage: - 'file://t1uc1hi2dvbldfzy'
+Workimage: - electric-rodeo-cover.png
 
 ----
 
-Workheroimage: - 'file://t1lujvoswf7icava'
+Workheroimage: - electric-rodeo-photo.jpeg
 
 ----
 
@@ -55,8 +55,6 @@ We won Silver in the NZ Podcast Awards for the best sex & relationships podcast 
 We also won Bronze in the NZ Podcast Awards for the best sex & relationships podcast in 2022.
 
 Listen on spotify
-
-Let's
 
 ----
 

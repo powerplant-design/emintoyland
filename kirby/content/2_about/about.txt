@@ -134,7 +134,7 @@ Aboutpodcastimage: - 'file://k2bvkgzgpb6wn9vu'
 
 ----
 
-Aboutpodcastctatext: Look at more of my work
+Aboutpodcastctatext: See more of my work
 
 ----
 

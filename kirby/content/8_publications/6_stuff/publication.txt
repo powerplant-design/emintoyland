@@ -6,7 +6,7 @@ Website: https://www.stuff.co.nz/
 
 ----
 
-Logo: - 'file://xldlsojpvzxgpwbs'
+Logo: - logo-stuff.svg
 
 ----
 

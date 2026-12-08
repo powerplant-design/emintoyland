@@ -18,11 +18,11 @@ Worklinklabel: Read article
 
 ----
 
-Workimage: - 'file://zen6jayojer8u2oz'
+Workimage: - hud-male-birth-control.png
 
 ----
 
-Workheroimage: - 'file://zen6jayojer8u2oz'
+Workheroimage: - hud-male-birth-control.png
 
 ----
 
@@ -43,8 +43,6 @@ Depending on which method you take, side effects might include spotting or heavy
 Despite the potential side effects, I’m still a big fan of the pill. It’s been an absolute game changer for women, allowing us to take control of our sexual and reproductive health to live more free lives. And honestly, this time I’ve deluded myself into thinking that this time will be different, and who knows, maybe it will. But it’s got me thinking, wouldn’t it be cool if my male partner could give it a go this time round?
 
 Read at the full article on Hud.
-
-Let's
 
 ----
 

@@ -6,7 +6,7 @@ Heroheading: Certified Sexologist Emma Hewitt-Johnson
 
 ----
 
-Heroimage: - 'file://faufvo0ph0ia0naw'
+Heroimage: - eit-home.png
 
 ----
 
@@ -20,7 +20,7 @@ Based in Aotearoa, New Zealand.
 
 ----
 
-Heroctatext: More on me
+Heroctatext: More about me
 
 ----
 
@@ -64,7 +64,7 @@ I am kink-aware, queer-friendly and a total nerd when it comes to sex. If there 
 
 ----
 
-Aboutimage: - 'file://xdidabizrx44g56a'
+Aboutimage: - eit-about.jpg
 
 ----
 

@@ -18,7 +18,7 @@ Worklinklabel: Read article
 
 ----
 
-Workimage: - 'file://ye2d9t0vrafgknw8'
+Workimage: - stuff-road-to-normalising.png
 
 ----
 

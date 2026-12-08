@@ -1,8 +1,0 @@
-Template:
-
-image
-Uuid: lhgtguirrlqfpzun
-
-----
-
-Uuid: 0ih74idqepn7cnui

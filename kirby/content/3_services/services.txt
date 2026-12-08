@@ -20,7 +20,7 @@ I'm an expert in writing about **sexual health, pleasure, masturbation, pornogra
 
 ----
 
-Servicesintroimage: - 'file://zoje8qtq08zexmqs'
+Servicesintroimage: - eit-services.png
 
 ----
 
@@ -74,7 +74,7 @@ Servicesexpertcta: email emintoyland@gmail.com
 
 ----
 
-Servicesexpertpodcastimage: - 'file://fauhowtmvfcmiqex'
+Servicesexpertpodcastimage: - eit-rad-1600x.jpg
 
 ----
 

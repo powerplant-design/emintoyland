@@ -6,7 +6,7 @@ Website: https://www.hudapp.com/
 
 ----
 
-Logo: - 'file://qmldg9jznpfxubtw'
+Logo: - logo-hud.svg
 
 ----
 

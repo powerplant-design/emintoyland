@@ -6,7 +6,7 @@ Website: https://www.thepost.co.nz/sunday-star-times
 
 ----
 
-Logo: - 'file://ipwtexims9ctwl2e'
+Logo: - logo-sunday-star-times.svg
 
 ----
 

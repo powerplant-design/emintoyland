@@ -7,9 +7,6 @@ Worktype: Featured In
 ----
 
 Worklink: https://www.news.com.au/lifestyle/relationships/sex/huge-shift-in-male-bedroom-act-exposed/news-story/13ad0dca7857305281fd1d2e68c33a36
-----
-
-Worklinklabel: Read article
 
 ----
 
@@ -17,11 +14,15 @@ Publication: - 'page://jc0m9lzof0ufjxkb'
 
 ----
 
+Worklinklabel: Read article
+
+----
+
 Workimage: - news-com-au.png
 
 ----
 
-Workheroimage: - news-com-au.png
+Workheroimage: - eit-not-a-competitor.avif
 
 ----
 

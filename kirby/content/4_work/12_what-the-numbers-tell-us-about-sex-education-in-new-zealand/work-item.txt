@@ -18,11 +18,11 @@ Worklinklabel: Read article
 
 ----
 
-Workimage: - 'file://ftkpz1osrictph6i'
+Workimage: - the-post-sex-education.png
 
 ----
 
-Workheroimage: - 'file://ftkpz1osrictph6i'
+Workheroimage: - the-post-sex-education.png
 
 ----
 
