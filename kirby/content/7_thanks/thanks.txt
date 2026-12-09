@@ -2,15 +2,15 @@ Title: Thanks
 
 ----
 
-Metadescription: Thanks for getting in touch
-
-----
-
-Thanksheading: Thanks, I'll be in touch shortly!
+Thanksheading: Thanks BB, I'll be in touch shortly!
 
 ----
 
 Thanksctatext: Home Again
+
+----
+
+Metadescription: Thanks for getting in touch
 
 ----
 
