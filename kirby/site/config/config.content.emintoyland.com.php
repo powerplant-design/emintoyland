@@ -28,5 +28,10 @@ return [
 
     'cookie' => [
         'key' => '7d604e427ffb6177c81bc57b7f420f352f84dfdce496e76fd85702fa01d0d169'
+    ],
+
+    // POSTed by the netlify-hook plugin on every Panel content save
+    'powerplant' => [
+        'deployHook' => 'https://api.netlify.com/build_hooks/6b19a901d1fb6befdb0c2060'
     ]
 ];
