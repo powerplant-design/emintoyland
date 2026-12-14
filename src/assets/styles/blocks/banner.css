@@ -40,3 +40,15 @@
     animation: none;
   }
 }
+
+/* Narrow screens: slim the strip down — tighter padding and one step
+   smaller text (the emoji glyphs inflate the line box otherwise) */
+@media (width <= 48rem) {
+  .banner {
+    padding-block: var(--space-2xs);
+  }
+
+  .banner__item {
+    font-size: var(--step-1);
+  }
+}
