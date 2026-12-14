@@ -1,11 +1,13 @@
 title: Site
 tabs:
   pages:
-    label: Pages
+    label: Website
+    icon: heart
     columns:
-      - width: 1/1
+      # Left — one-off site pages, edited rarely
+      - width: 1/2
         sections:
-          pages:
+          regularPages:
             type: pages
             label: Pages
             status: all
@@ -16,21 +18,36 @@ tabs:
               - default
               - about
               - services
-              - blog
-              - blog-post
-              - work
-              - work-item
-              - publications
-              - publication
-              - category
-              - thanks
               - contact
+              - thanks
             create:
               - home
               - default
-              - category
+      # Right — collections Emma updates regularly, plus the publication
+      # list with logos (Clients-style rows)
+      - width: 1/2
+        sections:
+          collections:
+            type: pages
+            label: Content
+            status: all
+            layout: cardlets
+            templates:
+              - work
+              - blog
+          publications:
+            type: pages
+            label: Publications
+            parent: site.find("publications")
+            status: all
+            layout: list
+            image: page.logo.toFile
+            info: "{{ page.website }}"
+            create:
+              - publication
   media:
     label: Media
+    icon: smile
     columns:
       - width: 1/1
         sections:
@@ -41,7 +58,8 @@ tabs:
             layout: cards
             upload: true
   content:
-    label: Content
+    label: Site Details
+    icon: globe
     columns:
       - width: 1/1
         fields:

@@ -13,6 +13,7 @@ kirby/.cache
 kirby/site/cache
 kirby/site/sessions
 kirby/content/**/_changes
+kirby/content/**/_drafts
 
 # misc
 .DS_Store
