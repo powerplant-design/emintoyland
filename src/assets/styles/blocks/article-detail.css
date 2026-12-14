@@ -60,6 +60,40 @@
 .article-detail__content {
   line-height: var(--leading-relaxed);
   max-width: var(--measure-medium);
+
+  figcaption {
+    margin-block-start: var(--space-2xs);
+    text-align: center;
+    font-size: var(--step--1);
+  }
+}
+
+/* Inline media in article body (from markdown) — full width of the text
+   column, never overflowing; images get the hero's rounded corners. */
+.article-detail__content figure,
+.article-detail__content iframe {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  /* override the UA default figure margin (1em 40px) — the reset only
+     zeroes margin-block, the 40px inline margins survive it */
+  margin-inline: 0;
+}
+
+.article-detail__content figure img,
+.article-detail__content figure picture {
+  inline-size: 100%;
+  border-radius: var(--radius-2xl);
+}
+
+/* Responsive embeds (Vimeo/YouTube etc.) — 16:9, scales with the column,
+   so fixed width/height attributes can't cause horizontal overflow.
+   display:block removes the inline baseline gap under the frame. */
+.article-detail__content iframe {
+  display: block;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius-2xl);
 }
 
 @media (width > 48rem) {

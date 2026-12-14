@@ -30,6 +30,61 @@ function rewriteMediaUrlsInHtml(html) {
   );
 }
 
+// Image credits (file meta `credit`) — rendered as a hover/click badge on
+// the bottom-right corner of the image. Body images get the badge injected
+// at build time (markup mirrors components/img-credit.njk for hero images).
+
+const escHtml = (s) =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+const CREDIT_ICON =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5h6l1.2 1.5H19A2.5 2.5 0 0 1 21.5 7.5v9a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 5 5h2.8L9 3.5Zm3 4.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 2.4a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6Z"/></svg>';
+
+function creditBadgeMarkup(credit) {
+  return (
+    '<button type="button" class="img-credit" aria-label="Image credit" aria-expanded="false">' +
+    CREDIT_ICON +
+    `<span class="img-credit__badge">Photo by ${escHtml(credit)}</span>` +
+    "</button>"
+  );
+}
+
+// filename -> credit map for every image attached to a page
+async function resolveFileCredits(pageQuery) {
+  try {
+    const files = await query({
+      query: `${pageQuery}.files`,
+      select: { filename: true, credit: true },
+    });
+    const map = {};
+    for (const f of Array.isArray(files) ? files : []) {
+      if (f.credit && String(f.credit).trim()) map[f.filename] = String(f.credit).trim();
+    }
+    return map;
+  } catch {
+    return {};
+  }
+}
+
+// Wrap each <img> whose media-proxy file has a credit in a positioning
+// span, and append the badge button. Leaves imgs without credits alone.
+function injectImageCredits(html, credits) {
+  if (!html || typeof html !== "string" || !credits) return html;
+  let out = html;
+  for (const [filename, credit] of Object.entries(credits)) {
+    const pattern = filename.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`<img\\b[^>]*src="[^"]*/media-proxy/${pattern}"[^>]*>`, "gi");
+    out = out.replace(re, (imgTag) =>
+      imgTag.includes("img-credit") ? imgTag : `<span class="img-credit-wrap">${imgTag}${creditBadgeMarkup(credit)}</span>`
+    );
+  }
+  return out;
+}
+
 const auth = process.env.KIRBY_USER && process.env.KIRBY_PASS
   ? { headers: { Authorization: "Basic " + btoa(`${process.env.KIRBY_USER}:${process.env.KIRBY_PASS}`) } }
   : {};
@@ -59,7 +114,7 @@ async function resolveFileWithMeta(pageQuery, fieldValue, defaultAlt) {
   try {
     const files = await query({
       query: `${pageQuery}.files`,
-      select: { url: true, filename: true, uuid: true, alt: true },
+      select: { url: true, filename: true, uuid: true, alt: true, credit: true },
     });
     const match = files.find((f) => {
       if (isUuid) return f.uuid === val;
@@ -68,6 +123,7 @@ async function resolveFileWithMeta(pageQuery, fieldValue, defaultAlt) {
     return {
       url: match ? proxyUrl(match.filename) : "",
       alt: match?.alt || defaultAlt || "",
+      credit: match?.credit || "",
     };
   } catch {
     // Never leak the raw field value into markup — it would reach the
@@ -246,7 +302,7 @@ export default async function () {
         workType: true, workLink: true, workLinkLabel: true,
         workImage: true, workHeroImage: true, publication: true,
         publishedDate: true, text: true,
-        body: true, modified: true,
+        body: "page.body.kirbytext", modified: true,
         seoTitle: true, seoDescription: true,
         seoOgTitle: true, seoOgDescription: true, seoOgImage: true,
         seoRobots: true, seoSchema: true,
@@ -280,11 +336,14 @@ export default async function () {
       ]);
       const tagList = (item.tags || "").split(",").map(t => t.trim()).filter(Boolean);
       const tagSlugs = tagList.map(t => t.toLowerCase().replace(/\s+/g, "-"));
+      const pageQuery = `page("blog/${item.slug}")`;
+      const credits = item.body && item.body.includes("<img") ? await resolveFileCredits(pageQuery) : {};
       return {
         ...item,
         featuredImage: featuredImage.url, featuredImageAlt: featuredImage.alt,
+        featuredImageCredit: featuredImage.credit,
         seoOgImage: seoOgImage.url,
-        body: rewriteMediaUrlsInHtml(item.body),
+        body: injectImageCredits(rewriteMediaUrlsInHtml(item.body), credits),
         tagsSlug: tagSlugs.join(" "),
         tagArray: tagList,
       };
@@ -300,11 +359,17 @@ export default async function () {
         resolveFileWithMeta(`page("work/${item.slug}")`, item.seoOgImage, item.title),
       ]);
       const fallbackImage = workImage.url || workHeroImage.url;
+      // body is fetched as rendered KirbyText — rewrite media URLs and
+      // inject credit badges, same as blog post bodies
+      const pageQuery = `page("work/${item.slug}")`;
+      const credits = item.body && item.body.includes("<img") ? await resolveFileCredits(pageQuery) : {};
       return {
         ...item,
         workImage: fallbackImage, workImageAlt: workImage.alt || workHeroImage.alt,
         workHeroImage: workHeroImage.url,
+        workHeroImageCredit: workHeroImage.credit || workImage.credit || "",
         seoOgImage: seoOgImage.url,
+        body: injectImageCredits(rewriteMediaUrlsInHtml(item.body), credits),
       };
     })
   );

@@ -1,6 +1,7 @@
 import { initNavbar } from "./navbar.js";
 import { initWorkFilters } from "./work-filters.js";
 import { initBlogFilters } from "./blog-filters.js";
+import { initImgCredits } from "./img-credit.js";
 import { initLenis } from "./lenis.js";
 
 function updateNavActive() {
@@ -26,5 +27,6 @@ initNavbar();
 initLenis();
 initWorkFilters();
 initBlogFilters();
+initImgCredits();
 updateNavActive();
 updateNavbarBg();

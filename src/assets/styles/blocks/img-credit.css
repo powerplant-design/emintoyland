@@ -1,0 +1,67 @@
+/* Image credit badge — circular icon in the image's bottom-right corner;
+   hover / keyboard focus / click reveals a "Photo by …" pill badge. */
+
+/* Positioning contexts: hero image frame and injected wrap around
+   body-content images */
+.article-detail__image,
+.img-credit-wrap {
+  position: relative;
+}
+
+.img-credit-wrap {
+  display: block;
+}
+
+.img-credit {
+  position: absolute;
+  inset-block-end: var(--space-2xs);
+  inset-inline-end: var(--space-2xs);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  /* icon circle and badge pill share one height token */
+  inline-size: var(--space-m);
+  block-size: var(--space-m);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+.img-credit svg {
+  inline-size: var(--space-s);
+  block-size: auto;
+  margin: auto;
+}
+
+.img-credit__badge {
+  position: absolute;
+  inset-block-end: 50%;
+  inset-inline-end: calc(100% + var(--space-2xs));
+  translate: 0 50%;
+  display: flex;
+  align-items: center;
+  block-size: var(--space-m); /* same height as the icon circle */
+  white-space: nowrap;
+  padding-inline: var(--space-s);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--step--1);
+  font-weight: var(--weight-semibold);
+  opacity: 0;
+  translate: 0.4rem 50%;
+  transition: opacity 160ms ease, translate 160ms ease;
+  pointer-events: none;
+}
+
+/* Reveal on hover (pointer), keyboard focus and click/tap toggle */
+.img-credit:hover .img-credit__badge,
+.img-credit:focus-visible .img-credit__badge,
+.img-credit.is-open .img-credit__badge {
+  opacity: 1;
+  translate: 0 50%;
+}

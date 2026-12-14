@@ -10,12 +10,14 @@ layout: base.njk
 {% if page.parentSlug == "work" %}
   {% set title = page.title %}
   {% set image = page.workHeroImage if page.workHeroImage else page.workImage %}
+  {% set imageCredit = page.workHeroImageCredit %}
   {% set imageAlt = page.title %}
   {% set date = page.publishedDate %}
   {% set updated = page.modifiedDate %}
   {% set backLink = "/work/" %}
   {% set backLabel = "Back to Work" %}
   {% set body = (page.body if page.body else page.text) %}
+  {% set rawHtml = true %}
   {% set externalLink = page.workLink %}
   {% set externalLinkLabel = page.workLinkLabel %}
   {% set badges = [page.workType] %}
@@ -84,6 +86,7 @@ layout: base.njk
   {% set title = page.title %}
   {% set image = page.featuredImage %}
   {% set imageAlt = page.featuredImageAlt if page.featuredImageAlt else page.title %}
+  {% set imageCredit = page.featuredImageCredit %}
   {% set date = page.publishedDate %}
   {% set updated = page.modifiedDate %}
   {% set backLink = "/blog/" %}
