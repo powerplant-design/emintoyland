@@ -3,3 +3,7 @@ Alt: Uuid: 8deeelwek7jwoqs4
 ----
 
 Uuid: xwbn8xkpo8rjujx1
+
+----
+
+Focus: 51.3% 14.9%

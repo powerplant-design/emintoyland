@@ -20,7 +20,7 @@ I'm an expert in writing about **sexual health, pleasure, masturbation, pornogra
 
 ----
 
-Servicesintroimage: - eit-services.png
+Servicesintroimage: - 'file://zoje8qtq08zexmqs'
 
 ----
 
@@ -66,7 +66,7 @@ Servicesexpertheading: Expert opinion or commentary
 
 ----
 
-Servicesexperttext: I frequently comment on sex related topics in global media. I've been featured in Stuff, Women's Health, Glamour & Cosmopolitan, to name a few. If you're a journalist or host needing expert commentary for articles, news pieces or radio interviews, email me at [emintoyland@gmail.com](mailto:emintoyland@gmail.com)
+Servicesexperttext: I frequently comment on sex related topics in global media. I've been featured in Stuff, Women's Health, Glamour & Cosmopolitan, to name a few. If you're a journalist or host needing expert commentary for articles, news pieces or radio interviews, get in touch.
 
 ----
 
@@ -74,7 +74,7 @@ Servicesexpertcta: email emintoyland@gmail.com
 
 ----
 
-Servicesexpertpodcastimage: - eit-rad-1600x.jpg
+Servicesexpertpodcastimage: - 'file://fauhowtmvfcmiqex'
 
 ----
 
