@@ -30,21 +30,22 @@ content.emintoyland.com           ▼
                             emintoyland.com
 ```
 
-- **Kirby CMS** — flat-file headless CMS, Kirby 6.0.1, PHP 8.3 on MyHost NZ. Content is `.txt` files on the server. **The server owns `content/`** — Emma's Panel edits never touch git.
+- **Kirby CMS** — flat-file headless CMS, Kirby 6.0.2 (licensed), PHP 8.3 on MyHost NZ. Content is `.txt` files on the server. **The server owns `content/`** — Emma's Panel edits never touch git.
 - **KQL** — read-only JSON API over the content, Basic auth (HTTPS only).
 - **Eleventy** — static site generator; fetches everything via KQL at build time, optimizes images (avif/webp), outputs `_site/`.
 - **Netlify** — hosting + CDN + build automation + contact form handling.
 
 ## Current state (as of Dec 2026)
 
-- ✅ Kirby 6.0.1 live on MyHost (`content.emintoyland.com`, HTTPS via AutoSSL, PHP 8.3)
-- ✅ Emma has a Panel admin account; content is fully migrated
+- ✅ Kirby 6.0.2 live on MyHost (`content.emintoyland.com`, HTTPS via AutoSSL, PHP 8.3) — **licensed** (Kirby Basic, activated Dec 14, bound to `content.emintoyland.com`, license file `site/config/.license` lives server-side, never deployed)
+- ✅ Emma has a Panel admin account; content is fully migrated; Panel site view reorganised (Website tab: regular pages / Content / Publications, tab icons)
 - ✅ Netlify frontend builds green, pulling real content, Lighthouse 94/98/100/100
 - ✅ Panel-save → build hook → auto rebuild working end-to-end
 - ✅ Contact form detected by Netlify Forms (`bot-field`, `name`, `email`, `message`)
-- ⏳ **Kirby Basic license** — buy before Dec 14 promo (€79), activate in Panel → System
-- ⏳ **DNS cutover** — `emintoyland.com` / `www` still point at Webflow (see checklist below)
 - ✅ `content:pull` script — FTPS download of server content into the repo (`npm run content:pull`)
+- ✅ Shipped frontend features (Dec 14): image credit badges (hover/tap, blog + work), full-width figure/iframe styling in article bodies, custom 404 page (`/404.html`, Netlify auto-serves), footer privacy-policy link (only when the page is `listed`), mobile card hover state, banner + navbar mobile fixes
+- ⏳ **DNS cutover** — `emintoyland.com` / `www` still point at Webflow (see checklist below)
+- ⏳ **sitemap.xml + robots.txt** — not yet built (404 page done); needed before cutover
 
 ## Local development
 

@@ -6,11 +6,14 @@
 
 ## Pending improvements (backlog)
 
+- **`sitemap.xml` + `robots.txt`** — neither exists yet (Netlify serves 404 for
+  both); build both into the Eleventy pipeline before DNS cutover. The custom
+  404 page shipped Dec 14.
 - **`content:push` script** — mirror of `content:pull` for bulk content edits:
   pull → edit in repo (git diff review) → push back over FTPS → **auto-fire the
   Netlify build hook** (FTP writes bypass the Panel-save hook, so the push script
   must trigger the rebuild itself). Safety rails: clean-git requirement,
-  confirm-before-overwrite, exclude `_changes/`, recommend pull-first.
+  confirm-before-overwrite, exclude `_changes/` + `_drafts/`, recommend pull-first.
   Only needed when a bulk content change comes up.
 - **Bulk SEO metadata fill** — see SEO/AEO audit (2026-12-10): all 15 work items
   + `/services/` lack per-page meta descriptions (they fall back to truncated
@@ -18,15 +21,31 @@
   blueprints but no content uses them yet, and `site.seoDefaultImage` is unset
   (og:image is empty sitewide). Several live Webflow pages have hand-written
   descriptions (e.g. Electric Rodeo) that can be migrated as part of the bulk run.
+- **Branch housekeeping** — delete merged stale branches
+  (`feature/style+content-buildout`, `update/kirby-6.0.2`, `kirby/reorganise-admin`).
+- **Plugin license headers** — add `license: mit` to `svg-metadata` +
+  `netlify-hook` plugin `index.php` so the Panel System plugin table stops
+  showing "Unknown" license status (cosmetic).
 
-## Current State (audit 2026-12-10)
+## Current State (2026-12-14)
 
-- [x] Kirby 6.0.1 live on MyHost (`content.emintoyland.com`), Emma editing via Panel
-- [x] Eleventy 3 frontend live on Netlify (test URL until DNS cutover), Panel saves auto-rebuild
-- [x] content:pull sync script working
-- [ ] Kirby Basic license (buy before Dec 14 promo)
+- [x] Kirby 6.0.2 live on MyHost, **Kirby Basic licensed** (activated Dec 14,
+      bound to `content.emintoyland.com`; license file `site/config/.license`
+      is server-side only, never deployed — deploy workflow uses
+      `dangerous-clean-server: false`, so the Panel-created file persists)
+- [x] Eleventy 3 frontend live on Netlify (test URL until DNS cutover),
+      Panel saves auto-rebuild; content:pull sync working
+- [x] Panel site view reorganised for Emma: Website tab (regular pages left;
+      Content = work/blog cardlets + Publications logo list right), tab icons
+- [x] Image credit badges (file meta `credit` → hover/tap "Photo by …" badge)
+      on blog + work hero and inline images; work bodies now render KirbyText
+- [x] Custom 404 page (`/404.html`, noindex); footer privacy-policy link
+      (data-driven, only when the page is `listed`)
+- [x] Article media styling: full-width figures/iframes with hero radius,
+      16:9 responsive embeds; mobile card hover state; banner/navbar fixes
 - [ ] DNS cutover (README checklist) incl. 301 redirect map for Webflow-era URLs
-- [ ] SEO/AEO audit findings (below) — bulk metadata fill + og:image default + sitemap/robots
+- [ ] sitemap.xml + robots.txt before cutover
+- [ ] Bulk SEO metadata fill (above) + `site.seoDefaultImage`
 
 ---
 
