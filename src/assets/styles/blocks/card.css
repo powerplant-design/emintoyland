@@ -37,6 +37,16 @@
   transform: scale(1.03);
 }
 
+/* Touch screens have no hover — apply the hover state statically below
+   the mobile breakpoint: bg tint + soft blurred edges. Pricing cards
+   reuse .card but weren't meant to get the treatment. */
+@media (width <= 48rem) {
+  .card:not(.pricing-card) {
+    background-color: var(--color-bg-light);
+    box-shadow: 0 0 20px 20px var(--color-bg-light);
+  }
+}
+
 .card a {
   text-decoration: none;
   color: inherit;
