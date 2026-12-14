@@ -1,6 +1,34 @@
 # Launch Plan: Em in Toyland
 
-## Current State
+> ⚠️ **Historical planning doc** — written pre-migration (Kirby 5, `cms.` subdomain, Swup).
+> For the current architecture, deploy loop and dev workflow, read **README.md**.
+> The DNS/cutover phase below is superseded by the cutover checklist in the README.
+
+## Pending improvements (backlog)
+
+- **`content:push` script** — mirror of `content:pull` for bulk content edits:
+  pull → edit in repo (git diff review) → push back over FTPS → **auto-fire the
+  Netlify build hook** (FTP writes bypass the Panel-save hook, so the push script
+  must trigger the rebuild itself). Safety rails: clean-git requirement,
+  confirm-before-overwrite, exclude `_changes/`, recommend pull-first.
+  Only needed when a bulk content change comes up.
+- **Bulk SEO metadata fill** — see SEO/AEO audit (2026-12-10): all 15 work items
+  + `/services/` lack per-page meta descriptions (they fall back to truncated
+  body text); the new `seoTitle`/`seoDescription`/`seoOgImage` fields exist in
+  blueprints but no content uses them yet, and `site.seoDefaultImage` is unset
+  (og:image is empty sitewide). Several live Webflow pages have hand-written
+  descriptions (e.g. Electric Rodeo) that can be migrated as part of the bulk run.
+
+## Current State (audit 2026-12-10)
+
+- [x] Kirby 6.0.1 live on MyHost (`content.emintoyland.com`), Emma editing via Panel
+- [x] Eleventy 3 frontend live on Netlify (test URL until DNS cutover), Panel saves auto-rebuild
+- [x] content:pull sync script working
+- [ ] Kirby Basic license (buy before Dec 14 promo)
+- [ ] DNS cutover (README checklist) incl. 301 redirect map for Webflow-era URLs
+- [ ] SEO/AEO audit findings (below) — bulk metadata fill + og:image default + sitemap/robots
+
+---
 
 - [x] Kirby 5.4.2 CMS — locally running, content populated, blueprints configured
 - [x] Eleventy 3.0 SSG — builds 14 static pages with responsive images
