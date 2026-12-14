@@ -26,7 +26,6 @@
   font-size: var(--step-2);
   text-transform: uppercase;
   white-space: nowrap;
-  letter-spacing: -2px;
   color: var(--color-text-light);
 }
 
