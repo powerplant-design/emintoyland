@@ -1,0 +1,14 @@
+---
+title: Page not found
+seoTitle: Page not found — Em in Toyland
+seoRobots: noindex, nofollow
+dataPage: not-found
+permalink: /404.html
+layout: base.njk
+---
+{% from "macros/button.njk" import link as buttonLink %}
+<div class="not-found">
+  <h1 class="not-found__code" aria-hidden="false">404</h1>
+  <p class="not-found__label">Page not found sorry. Remember no base no trace!</p>
+  {{ buttonLink("/", "Back to Home", "button-secondary", "button-small") }}
+</div>

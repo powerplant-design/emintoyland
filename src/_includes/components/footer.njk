@@ -30,7 +30,12 @@
     {% endif %}
 
     <div class="footer__credit">
-      <p>{{ kirby.settings.footerText if kirby.settings.footerText else "© 2026 Em in Toyland. All rights reserved." }}</p>
+      <p>
+        {{ kirby.settings.footerText if kirby.settings.footerText else "© 2026 Em in Toyland. All rights reserved." }}
+        {%- if kirby.privacyPolicyPublished %}
+        <a href="/privacy-policy/">Privacy Policy</a>
+        {%- endif %}
+      </p>
     </div>
   </div>
 </footer>

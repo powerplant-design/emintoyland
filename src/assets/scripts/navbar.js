@@ -20,8 +20,16 @@ function initNavbar() {
     // Homepage reveal: the nav appears once the splash has scrolled up
     // so that only the navbar's height of it remains visible — the
     // slide-down finishes right as the splash leaves the viewport.
+    //
+    // On mobile the splash is display:none and reports a zero-height
+    // rect, which would pin the scrolled state on at page top — there,
+    // fall back to the same scrollY rule the other pages use.
     var navHeight = navbar.offsetHeight;
     _navbarScrollHandler = function() {
+      if (heroSplash.offsetParent === null) {
+        navbar.classList.toggle('scrolled', window.scrollY > 0);
+        return;
+      }
       var rect = heroSplash.getBoundingClientRect();
       navbar.classList.toggle('scrolled', rect.bottom <= navHeight);
     };

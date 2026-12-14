@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   {# SEO values with fallback chain #}
-  {% set seoTitle = page.seoTitle if page.seoTitle else (page.title + " — " + site.title) %}
+  {% set seoTitle = page.seoTitle if page.seoTitle else (seoTitle if seoTitle else ((page.title or title) + " — " + site.title)) %}
   {% if page.uri == "home" %}
     {% set seoTitle = page.seoTitle if page.seoTitle else site.title %}
   {% endif %}
@@ -15,7 +15,7 @@
   {% set seoOgDescription = page.seoOgDescription if page.seoOgDescription else seoDescription %}
   {% set seoOgImage = page.seoOgImage if page.seoOgImage else (site.seoDefaultImage if site.seoDefaultImage else site.logo) %}
   {% set seoUrl = "https://emintoyland.com/" + (page.uri if page.uri != "home" else "") %}
-  {% set seoRobots = page.seoRobots if page.seoRobots else "index, follow" %}
+  {% set seoRobots = page.seoRobots if page.seoRobots else (seoRobots if seoRobots else "index, follow") %}
 
   <title>{{ seoTitle }}</title>
   <meta name="description" content="{{ seoDescription }}">
@@ -109,7 +109,7 @@
   </script>
   {% endif %}
 </head>
-<body data-page="{{ page.uri or 'home' }}">
+<body data-page="{{ dataPage if dataPage else (page.uri or 'home') }}">
   {% include "components/navbar.njk" %}
   <main id="main-content">
     <div class="main-content

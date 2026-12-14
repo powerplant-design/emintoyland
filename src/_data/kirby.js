@@ -263,7 +263,7 @@ export default async function () {
     query({
       query: "site.children",
       select: {
-        title: true, slug: true, uri: true,
+        title: true, slug: true, uri: true, status: true,
         metaDescription: true, text: true, heading: true,
         splashHeading: true, heroHeading: true, heroText: true, heroImage: true,
         marqueeText: true,
@@ -560,5 +560,10 @@ export default async function () {
     blogPosts.flatMap(p => (p.tags || "").split(",").map(t => t.trim().toLowerCase()).filter(Boolean))
   )];
 
-  return { all, publications, blogTags, settings: { ...settings, logo: logo.url, logoAlt: logo.alt, seoDefaultImage: seoDefaultImage.url, newsletterImage: newsletterImage.url, newsletterImageAlt: newsletterImage.alt, siteImages, nav: parseStructure(settings.nav) } };
+  // Footer link renders only when the privacy policy page is published
+  // (listed). Drafts drop out of site.children entirely; unlisted pages
+  // still exist but shouldn't get the link.
+  const privacyPolicy = all.find(p => p.uri === "privacy-policy");
+
+  return { all, publications, blogTags, privacyPolicyPublished: privacyPolicy?.status === "listed", settings: { ...settings, logo: logo.url, logoAlt: logo.alt, seoDefaultImage: seoDefaultImage.url, newsletterImage: newsletterImage.url, newsletterImageAlt: newsletterImage.alt, siteImages, nav: parseStructure(settings.nav) } };
 }

@@ -22,12 +22,6 @@
   border-radius: var(--radius-lg);
 }
 
-@media (width <= 48rem) {
-  .about-intro {
-    grid-template-columns: 1fr;
-  }
-}
-
 .specialise {
   text-align: start;
   padding-block: var(--space-3xl);
@@ -118,4 +112,19 @@
   font-size: var(--step-0);
   margin-block-start: var(--space-2xs);
   color: var(--color-text-light);
+}
+
+@media (width <= 48rem) {
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .credential__logo {
+    width: var(--space-3xl);
+    height: var(--space-3xl);
+  }
+
+  .credential__logo img {
+    width: var(--space-xl);
+  }
 }

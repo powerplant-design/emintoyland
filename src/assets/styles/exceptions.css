@@ -64,6 +64,11 @@ ul, ol {
   padding-inline-start: var(--space-m);
 }
 
+/* Generic catch-all page (privacy policy etc.) — vertical breathing room */
+.prose-page {
+  padding-block: var(--space-3xl);
+}
+
 /* Rich text / prose */
 .prose {
   max-width: var(--measure-small);
