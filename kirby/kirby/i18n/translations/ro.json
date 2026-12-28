@@ -582,7 +582,7 @@
 	"lock.unsaved.empty": "Nu mai există nicio schimbare nesalvată",
 	"lock.unsaved.files": "Fișiere nesalvate",
 	"lock.unsaved.pages": "Pagini nesalvate",
-	"lock.unsaved.site": "Unsaved site",
+	"lock.unsaved.site": "Site nesalvat",
 	"lock.unsaved.users": "Conturi nesalvate",
 	"lock.isLocked": "Schimbări nesalvate de {email}",
 	"lock.unlock": "Deblochează",
