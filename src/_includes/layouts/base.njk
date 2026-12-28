@@ -67,6 +67,10 @@
     "description": {{ page.text | striptags | truncate(300) | json | safe }},
     "image": {{ (page.workImage if page.workImage else seoOgImage) | json | safe }},
     "datePublished": {{ page.publishedDate | json | safe }},
+    {%- if page.modifiedDate %}
+    "dateModified": {{ page.modifiedDate | json | safe }},
+    {%- endif %}
+    "mainEntityOfPage": {{ seoUrl | json | safe }},
     "author": {
       "@type": "Person",
       "name": "Emma Hewitt-Johnson",
