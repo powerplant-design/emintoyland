@@ -48,7 +48,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: Sex swings have a kinky rep, but they're a handy tool for everyone — 13 sex swing positions for mind-blowing midair orgasms, from mild to full BDSM.
 
 ----
 
@@ -64,11 +64,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

@@ -76,11 +76,11 @@ Aboutctalink: /about/
 
 ----
 
-Seotitle: 
+Seotitle: Em in Toyland - Emma Hewitt-Johnson, Sexologist, New Zealand
 
 ----
 
-Seodescription: Certified Sexologist Emma Hewitt-Johnson
+Seodescription: I'm Emma Hewitt, a Sexologist based in Aotearoa, New Zealand. I provide fun, science-backed sex education to people of all genders & sexualities.
 
 ----
 
@@ -96,15 +96,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
-
-----
-
-Metadescription: Emma Hewitt-Johnson, Sexologist, New Zealand
+Seorobots: index, follow
 
 ----
 

@@ -62,7 +62,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: I write, produce & co-host The Electric Rodeo Podcast. Tune in to hear about sex, relationships and everything in between.
 
 ----
 
@@ -78,11 +78,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

@@ -48,7 +48,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: I'm the co-creator & co-host of the podcast Sex School with The Girls Uninterrupted & Adulttoymegastore.
 
 ----
 
@@ -64,11 +64,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

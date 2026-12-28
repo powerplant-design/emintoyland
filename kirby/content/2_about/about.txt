@@ -142,11 +142,11 @@ Aboutpodcastctalink: /work/
 
 ----
 
-Seotitle: 
+Seotitle: Em in Toyland | About Me: Emma Hewitt-Johnson, Sexologist
 
 ----
 
-Seodescription: About Me: Emma Hewitt-Johnson, Sexologist
+Seodescription: I'm Emma Hewitt-Johnson, a Sexologist & Certified Sex Educator. I'm also a sex writer, a podcast & video host and a leading sex toy expert. I provide fun, science-backed sex education to people of all sexualities & genders.
 
 ----
 
@@ -162,15 +162,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
-
-----
-
-Metadescription: 
+Seorobots: index, follow
 
 ----
 

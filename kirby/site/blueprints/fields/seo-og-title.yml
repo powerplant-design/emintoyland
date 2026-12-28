@@ -1,0 +1,3 @@
+label: Social Title
+type: text
+help: "Optional override. Empty = same as Browser Title."

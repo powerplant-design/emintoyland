@@ -54,7 +54,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: A startling new bedroom trend is on the rise among Aussie men — but experts say it's actually unsurprising. Here's what's shifting.
 
 ----
 
@@ -70,11 +70,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

@@ -1,0 +1,3 @@
+label: Social Description
+type: textarea
+help: "Optional override. Empty = same as Meta Description."

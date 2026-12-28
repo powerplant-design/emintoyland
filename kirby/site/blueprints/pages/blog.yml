@@ -31,32 +31,12 @@ tabs:
     columns:
       - width: 1/1
         fields:
-          seoTitle:
-            label: Browser Title
-            type: text
-          seoDescription:
-            label: Meta Description
-            type: textarea
-          seoOgTitle:
-            label: Social Title
-            type: text
-          seoOgDescription:
-            label: Social Description
-            type: textarea
-          seoOgImage:
-            label: Social Image
-            type: files
-            multiple: false
-            layout: cards
-            parent: page
-          seoRobots:
-            label: Search Indexing
-            type: select
-            options:
-              - value: index, follow
-                text: Index & Follow
-              - value: noindex, nofollow
-                text: No Index
+          seoTitle: fields/seo-title
+          seoDescription: fields/seo-description
+          seoOgTitle: fields/seo-og-title
+          seoOgDescription: fields/seo-og-description
+          seoOgImage: fields/seo-og-image
+          seoRobots: fields/seo-robots
   media:
     label: Media
     sections:

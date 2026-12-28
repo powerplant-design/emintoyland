@@ -46,7 +46,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: Kink activities like anal play or shibari carry added physical and emotional risk. Here's how to respectfully explore kink without crossing boundaries.
 
 ----
 
@@ -62,11 +62,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

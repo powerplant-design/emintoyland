@@ -52,7 +52,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: Sharing a house, or just hate a high-volume bzzz killing the mood? These quiet vibrators are discreet — and powerful as hell.
 
 ----
 
@@ -68,11 +68,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

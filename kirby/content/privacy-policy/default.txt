@@ -2,10 +2,6 @@ Title: Privacy Policy
 
 ----
 
-Metadescription: Privacy Policy
-
-----
-
 Text:
 
 ## Collecting Personal Information
@@ -19,3 +15,7 @@ Pudding candy canes cheesecake icing tart bonbon muffin. Dragée danish halvah c
 ----
 
 Uuid: pqwu3w7xgcdemgbo
+
+----
+
+Seorobots: index, follow

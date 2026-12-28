@@ -98,7 +98,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: Work with Emma Hewitt-Johnson — sexologist & certified sex educator. SEO-optimised sex writing, expert commentary, brand representation & podcast/video hosting.
 
 ----
 
@@ -114,11 +114,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

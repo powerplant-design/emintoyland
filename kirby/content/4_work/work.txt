@@ -18,7 +18,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: I create sex education as a podcast host, video presenter and have sex articles published all across the internet including Stuff, Capsule, Women's Health & Fashion Journal.
 
 ----
 
@@ -34,15 +34,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
-
-----
-
-Metadescription: Emma Hewitt-Johnson's work — podcast, writing, video, and featured press
+Seorobots: index, follow
 
 ----
 

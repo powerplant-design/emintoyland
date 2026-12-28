@@ -10,10 +10,11 @@
   {% if page.uri == "home" %}
     {% set seoTitle = page.seoTitle if page.seoTitle else site.title %}
   {% endif %}
-  {% set seoDescription = page.seoDescription if page.seoDescription else (page.metaDescription if page.metaDescription else (page.text | striptags | truncate(160) if page.text else site.siteDescription)) %}
+  {% set seoDescription = page.seoDescription if page.seoDescription else (page.text | striptags | truncate(160) if page.text else site.siteDescription) %}
   {% set seoOgTitle = page.seoOgTitle if page.seoOgTitle else seoTitle %}
   {% set seoOgDescription = page.seoOgDescription if page.seoOgDescription else seoDescription %}
-  {% set seoOgImage = page.seoOgImage if page.seoOgImage else (site.seoDefaultImage if site.seoDefaultImage else site.logo) %}
+  {# OG image: explicit per-page → work hero/work image → blog featured → site default → logo #}
+  {% set seoOgImage = page.seoOgImage if page.seoOgImage else (page.workHeroImage if page.workHeroImage else (page.workImage if page.workImage else (page.featuredImage if page.featuredImage else (site.seoDefaultImage if site.seoDefaultImage else site.logo)))) %}
   {% set seoUrl = "https://emintoyland.com/" + (page.uri if page.uri != "home" else "") %}
   {% set seoRobots = page.seoRobots if page.seoRobots else (seoRobots if seoRobots else "index, follow") %}
 
@@ -61,9 +62,7 @@
   {% endif %}
 
   {# Auto-generated JSON-LD schema #}
-  {% if page.seoSchema %}
-  <script type="application/ld+json">{{ page.seoSchema | safe }}</script>
-  {% elif page.parentSlug == "work" %}
+  {% if page.parentSlug == "work" %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

@@ -50,7 +50,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: Whether you know it through the 1996 film Swingers or the recent Mormon #MomTok scandal on social media, chances are you've heard of swinging. But how much do you actually know about it?
 
 ----
 
@@ -66,11 +66,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

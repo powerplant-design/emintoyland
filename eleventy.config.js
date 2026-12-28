@@ -60,6 +60,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets/styles");
   eleventyConfig.addPassthroughCopy("src/assets/fonts");
   eleventyConfig.addPassthroughCopy({ "public/favicon.ico": "/favicon.ico", "public/favicon-large.ico": "/favicon-large.ico" });
+  // Netlify platform files (must land in the deploy root)
+  eleventyConfig.addPassthroughCopy({ "src/_redirects": "/_redirects", "src/_headers": "/_headers" });
 
   eleventyConfig.addWatchTarget("kirby/content");
 

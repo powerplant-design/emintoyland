@@ -1,0 +1,18 @@
+---js
+{
+  permalink: "/robots.txt",
+  // Host-conditional: block everything on the *.netlify.app staging URL.
+  // Netlify sets URL to the primary custom domain on production deploys,
+  // so this flips itself to allow-all once the domain is attached.
+  blockRobots: (process.env.URL || "").includes("netlify.app"),
+}
+---
+{% if blockRobots %}
+User-agent: *
+Disallow: /
+{% else %}
+User-agent: *
+Allow: /
+
+Sitemap: https://emintoyland.com/sitemap.xml
+{% endif %}

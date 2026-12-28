@@ -50,7 +50,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: Scientists have been working on male birth control since the 1970s — and yet, in 2026, nothing has materialised. Let's investigate why.
 
 ----
 
@@ -66,11 +66,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

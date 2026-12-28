@@ -1,0 +1,20 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- set sitemapPages = [] -%}
+{%- for p in kirby.all -%}
+  {%- if p.status == "listed" and p.uri != "thanks" and not ((p.seoRobots or "") | lower).includes("noindex") -%}
+    {%- set _ = sitemapPages.push(p) -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for p in sitemapPages %}
+  <url>
+    <loc>https://emintoyland.com/{% if p.uri != "home" %}{{ p.uri }}/{% endif %}</loc>
+    {%- if p.modifiedDate %}
+    <lastmod>{{ p.modifiedDate }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endfor -%}
+</urlset>

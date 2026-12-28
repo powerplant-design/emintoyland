@@ -10,7 +10,7 @@ Text: Thoughts, stories and insights on sex, relationships and pleasure.
 
 ----
 
-Marqueetext: Let loose, I said let loose!  💦💦💦
+Marqueetext: 
 
 ----
 
@@ -18,7 +18,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: My latest blog posts, sex research, sex trends and other fun sex & sex toy news from Emma Hewitt-Johnson, sexologist.
 
 ----
 
@@ -34,11 +34,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Metadescription: Emma Hewitt-Johnson's blog — sex education, pleasure, and relationships
+Seorobots: index, follow
 
 ----
 

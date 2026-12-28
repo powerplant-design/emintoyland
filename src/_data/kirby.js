@@ -264,7 +264,7 @@ export default async function () {
       query: "site.children",
       select: {
         title: true, slug: true, uri: true, status: true,
-        metaDescription: true, text: true, heading: true,
+        text: true, heading: true,
         splashHeading: true, heroHeading: true, heroText: true, heroImage: true,
         marqueeText: true,
         heroCtaText: true, heroCtaLink: true,
@@ -275,7 +275,7 @@ export default async function () {
         aboutPodcastCtaText: true, aboutPodcastCtaLink: true,
         seoTitle: true, seoDescription: true,
         seoOgTitle: true, seoOgDescription: true, seoOgImage: true,
-        seoRobots: true, seoSchema: true,
+        seoRobots: true,
         aboutIntroHeading: true, aboutIntroText: true, aboutIntroImage: true,
         aboutBodyHeading: true, aboutBodyText: true, aboutBodyImage: true,
         aboutCredentialsHeading: true, aboutCredentialsItems: true,
@@ -298,26 +298,26 @@ export default async function () {
     query({
       query: "page(\"work\").children.sortBy(\"publishedDate\", \"desc\")",
       select: {
-        title: true, slug: true, uri: true, uuid: true,
+        title: true, slug: true, uri: true, uuid: true, status: true,
         workType: true, workLink: true, workLinkLabel: true,
         workImage: true, workHeroImage: true, publication: true,
         publishedDate: true, text: true,
         body: "page.body.kirbytext", modified: true,
         seoTitle: true, seoDescription: true,
         seoOgTitle: true, seoOgDescription: true, seoOgImage: true,
-        seoRobots: true, seoSchema: true,
+        seoRobots: true,
       },
     }),
     query({
       query: "page(\"blog\").children.sortBy(\"publishedDate\", \"desc\")",
       select: {
-        title: true, slug: true, uri: true, uuid: true,
+        title: true, slug: true, uri: true, uuid: true, status: true,
         excerpt: true, featuredImage: true,
         publishedDate: true, tags: true, modified: true,
         body: "page.body.kirbytext",
         seoTitle: true, seoDescription: true,
         seoOgTitle: true, seoOgDescription: true, seoOgImage: true,
-        seoRobots: true, seoSchema: true,
+        seoRobots: true,
       },
     }),
   ]);
@@ -551,7 +551,9 @@ export default async function () {
   }
 
   const all = [
-    ...resolvedPages.map(p => ({ ...p, parentSlug: null })),
+    // The publications parent is Panel data (a collection of logo records for
+    // work items), not a real frontend page — keep it out of the build and sitemap
+    ...resolvedPages.filter(p => p.uri !== "publications").map(p => ({ ...p, parentSlug: null })),
     ...workItems.map(w => ({ ...w, parentSlug: "work" })),
     ...blogPosts.map(b => ({ ...b, parentSlug: "blog" })),
   ];

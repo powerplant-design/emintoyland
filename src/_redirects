@@ -1,0 +1,35 @@
+# Netlify redirects — emintoyland.com cutover from Webflow
+# 301 = permanent (SEO value transfers). Netlify: redirects are checked
+# before static files unless the target is prefixed with "!".
+
+# ── Old Webflow blog posts → new Work items ────────────────────────
+/blog-posts/atms-tv                                                          /work/atms-tv/ 301
+/blog-posts/the-electric-rodeo                                               /work/electric-rodeo/ 301
+/blog-posts/sex-school                                                       /work/sex-school/ 301
+/blog-posts/everything-you-could-possibly-want-to-know-about-swinging        /work/everything-you-could-possibly-want-to-know-about-swinging/ 301
+/blog-posts/i-pegged-my-boyfriend-with-a-strap-on-heres-how-it-went          /work/i-pegged-my-boyfriend/ 301
+/blog-posts/stuff-the-importance-of-consent-when-giving-sex-toys-as-gifts    /work/importance-of-consent-sex-toys-as-gifts/ 301
+/blog-posts/the-road-to-normalising-sex-toys                                 /work/road-to-normalising-sex-toys/ 301
+
+# ── Old blog category pages → Work listing ─────────────────────────
+/blog-categories/*   /work/ 301
+
+# ── Retired premium content (no memberships on the new site) ───────
+/blog-post-premium/*   /blog/ 301
+/product/premium       /services/ 301
+
+# ── Renamed pages ──────────────────────────────────────────────────
+/contact-me   /contact/  301
+/pricing      /services/ 301
+
+# ── Membership/account infrastructure (not on the new site) ────────
+/access-denied       / 301
+/checkout            / 301
+/log-in              / 301
+/order-confirmation  / 301
+/paypal-checkout     / 301
+/reset-password      / 301
+/sign-up             / 301
+/update-password     / 301
+/user-account        / 301
+/admin/*             / 301

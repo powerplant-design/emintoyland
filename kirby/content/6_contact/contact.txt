@@ -2,10 +2,6 @@ Title: Contact
 
 ----
 
-Metadescription: Contact Emma Hewitt-Johnson | Sexologist
-
-----
-
 Contactheading: Get in touch, let's chat!
 
 ----
@@ -19,3 +15,15 @@ I'm open to partnerships too! Let me know if you have a project you think I'm a 
 ----
 
 Uuid: sfggkgh33jqifdbv
+
+----
+
+Seotitle: Contact Emma Hewitt-Johnson | Sexologist
+
+----
+
+Seodescription: Looking for a sexologist for comment or to represent your brand? Get in touch and let's chat!
+
+----
+
+Seorobots: index, follow

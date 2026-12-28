@@ -1,0 +1,3 @@
+label: Browser Title
+type: text
+help: "Optional override. Empty = the page name + ' — Em in Toyland', e.g. 'About — Em in Toyland'. The home page shows only 'Em in Toyland'."

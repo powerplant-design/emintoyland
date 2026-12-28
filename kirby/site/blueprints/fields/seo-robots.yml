@@ -1,0 +1,11 @@
+label: Search Indexing
+type: select
+required: true
+default: index, follow
+placeholder: Default (index, follow)
+options:
+  - value: index, follow
+    text: Index & Follow
+  - value: noindex, nofollow
+    text: No Index
+help: "Leave on Index & Follow for normal pages. Only switch to No Index for pages that must stay out of Google (e.g. the thanks page)."

@@ -50,7 +50,7 @@ Seotitle:
 
 ----
 
-Seodescription: 
+Seodescription: I write, produce & host the Adulttoymegastore video channel with over 3.5 million views across Youtube & Vimeo.
 
 ----
 
@@ -66,11 +66,7 @@ Seoogimage:
 
 ----
 
-Seorobots: 
-
-----
-
-Seoschema: 
+Seorobots: index, follow
 
 ----
 

@@ -20,3 +20,14 @@ tabs:
         template: image
         layout: cards
         upload: true
+  seo:
+    label: SEO
+    columns:
+      - width: 1/1
+        fields:
+          seoTitle: fields/seo-title
+          seoDescription: fields/seo-description
+          seoOgTitle: fields/seo-og-title
+          seoOgDescription: fields/seo-og-description
+          seoOgImage: fields/seo-og-image
+          seoRobots: fields/seo-robots

@@ -1,0 +1,6 @@
+label: Social Image
+type: files
+multiple: false
+layout: cards
+parent: page
+help: "Optional override. Empty = item hero/featured image, or the site default share image. 1200x630px recommended."

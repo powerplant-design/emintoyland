@@ -1,0 +1,3 @@
+label: Meta Description
+type: textarea
+help: "Optional override. Empty = the page intro text. All key pages have one set at launch."

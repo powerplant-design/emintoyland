@@ -2,8 +2,12 @@ Title: Publications
 
 ----
 
-Status: listed
+Status: unlisted
 
 ----
 
 Uuid: u6ckvez0s5railc6
+
+----
+
+Seorobots: index, follow
