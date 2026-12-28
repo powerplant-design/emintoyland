@@ -1,0 +1,11 @@
+---
+permalink: /assets/scripts/ga.js
+eleventyExcludeFromCollections: true
+---
+{% set site = kirby.settings %}
+{% if site.googleAnalyticsId %}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '{{ site.googleAnalyticsId }}');
+{% endif %}
