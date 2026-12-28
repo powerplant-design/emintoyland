@@ -15,8 +15,8 @@
   {% set seoOgDescription = page.seoOgDescription if page.seoOgDescription else seoDescription %}
   {# OG image: explicit per-page → work hero/work image → blog featured → site default → logo #}
   {% set seoOgImage = page.seoOgImage if page.seoOgImage else (page.workHeroImage if page.workHeroImage else (page.workImage if page.workImage else (page.featuredImage if page.featuredImage else (site.seoDefaultImage if site.seoDefaultImage else site.logo)))) %}
-  {% set seoUrl = "https://emintoyland.com" %}
-  {% if page.uri and page.uri != "home" %}{% set seoUrl = seoUrl + "/" + page.uri + "/" %}{% endif %}
+  {% set seoUrl = "https://emintoyland.com/" %}
+  {% if page.uri and page.uri != "home" %}{% set seoUrl = seoUrl + page.uri + "/" %}{% endif %}
   {% set seoRobots = page.seoRobots if page.seoRobots else (seoRobots if seoRobots else "index, follow") %}
 
   <title>{{ seoTitle }}</title>
